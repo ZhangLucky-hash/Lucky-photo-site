@@ -1,0 +1,3773 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-monet="blue">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lucky Photo v1.0.9.8.8 · 跨平台专业影像工作台 · 全景 24 章介绍</title>
+<link rel="icon" type="image/png" href="assets/app_icon.png" />
+<style>
+  /* ================= Material Design 3 + Monet Dynamic Color Tokens ================= */
+  :root {
+    --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", SFMono-Regular, Consolas, monospace;
+
+    /* Default Monet Seed: 莫奈蓝 #6C9BFF */
+    --seed-h: 221;
+    --seed-s: 88%;
+
+    --primary: hsl(var(--seed-h), 92%, 74%);
+    --on-primary: hsl(var(--seed-h), 55%, 13%);
+    --primary-container: hsl(var(--seed-h), 46%, 24%);
+    --on-primary-container: hsl(var(--seed-h), 88%, 92%);
+    --secondary: hsl(calc(var(--seed-h) + 28), 55%, 72%);
+    --tertiary: #6ee7b7;
+    --warn: #ffd573;
+
+    /* Dark M3 tonal surfaces */
+    --bg: hsl(var(--seed-h), 18%, 6%);
+    --surface-low: hsl(var(--seed-h), 16%, 9%);
+    --surface: hsl(var(--seed-h), 15%, 11.5%);
+    --surface-high: hsl(var(--seed-h), 15%, 15.5%);
+    --surface-highest: hsl(var(--seed-h), 15%, 20%);
+    --glass: hsla(var(--seed-h), 20%, 10%, 0.72);
+    --glass-strong: hsla(var(--seed-h), 20%, 12%, 0.88);
+    --border: hsla(var(--seed-h), 28%, 85%, 0.10);
+    --border-strong: hsla(var(--seed-h), 40%, 80%, 0.22);
+    --text: #eef1f7;
+    --text-soft: #c5cedf;
+    --muted: #93a0b8;
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.48);
+    --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.28);
+    --glow: hsla(var(--seed-h), 90%, 66%, 0.18);
+    --glow-2: hsla(calc(var(--seed-h) + 40), 80%, 60%, 0.11);
+
+    --radius-xl: 28px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --radius-pill: 999px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-pixel: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    --hero-exit: 0;
+    --aura-shift: 0px;
+  }
+
+  /* Light Theme */
+  html[data-theme="light"] {
+    --primary: hsl(var(--seed-h), 72%, 42%);
+    --on-primary: #ffffff;
+    --primary-container: hsl(var(--seed-h), 68%, 90%);
+    --on-primary-container: hsl(var(--seed-h), 58%, 18%);
+    --secondary: hsl(calc(var(--seed-h) + 28), 46%, 40%);
+    --tertiary: #0e7c5b;
+    --warn: #a16207;
+
+    --bg: hsl(var(--seed-h), 28%, 96.5%);
+    --surface-low: hsl(var(--seed-h), 24%, 98.5%);
+    --surface: #ffffff;
+    --surface-high: hsl(var(--seed-h), 22%, 93.5%);
+    --surface-highest: hsl(var(--seed-h), 20%, 89%);
+    --glass: hsla(var(--seed-h), 30%, 99%, 0.78);
+    --glass-strong: hsla(var(--seed-h), 30%, 99%, 0.94);
+    --border: hsla(var(--seed-h), 22%, 18%, 0.10);
+    --border-strong: hsla(var(--seed-h), 30%, 22%, 0.22);
+    --text: #161b26;
+    --text-soft: #313b4e;
+    --muted: #5c677d;
+    --shadow-lg: 0 22px 54px rgba(18, 25, 42, 0.10);
+    --shadow-sm: 0 8px 24px rgba(18, 25, 42, 0.06);
+    --glow: hsla(var(--seed-h), 85%, 56%, 0.16);
+    --glow-2: hsla(calc(var(--seed-h) + 40), 75%, 54%, 0.10);
+  }
+
+  /* 6 Real Monet Presets from windows_desktop/core/monet_theme.py */
+  html[data-monet="blue"]   { --seed-h: 221; } /* 莫奈蓝 #6C9BFF */
+  html[data-monet="green"]  { --seed-h: 148; } /* 森语绿 #5FBC8A */
+  html[data-monet="amber"]  { --seed-h: 37;  } /* 琥珀金 #E3A84B */
+  html[data-monet="rose"]   { --seed-h: 343; } /* 暮霞粉 #E2839E */
+  html[data-monet="violet"] { --seed-h: 251; } /* 星夜紫 #A18CFF */
+  html[data-monet="cyan"]   { --seed-h: 189; } /* 冰川青 #56B7C8 */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.62;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s var(--ease), color 0.3s var(--ease);
+  }
+
+  /* Ambient Monet Aura Background */
+  .aura-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 18% 0%, var(--glow), transparent 70%),
+      radial-gradient(48% 40% at 88% 12%, var(--glow-2), transparent 68%),
+      radial-gradient(45% 40% at 75% 88%, var(--glow), transparent 72%);
+  }
+
+  /* Scroll reading progress bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 200;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.08s linear;
+  }
+
+  .wrap { width: min(1320px, calc(100vw - 32px)); margin: 0 auto; }
+
+  /* ================= Floating Glass Topbar ================= */
+  header.topbar {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1320px, calc(100vw - 24px));
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: var(--shadow-sm);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 800;
+    font-size: 14.5px;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+  .brand img {
+    width: 30px; height: 30px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  .brand .ver-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--on-primary-container);
+    background: var(--primary-container);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+  nav.top-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+  }
+  nav.top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    transition: all 0.2s var(--ease);
+    white-space: nowrap;
+  }
+  nav.top-links a:hover, nav.top-links a.active {
+    color: var(--on-primary-container);
+    background: var(--primary-container);
+  }
+  .top-actions { display: flex; align-items: center; gap: 7px; }
+  .monet-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-high);
+    border: 1px solid var(--border);
+  }
+  .monet-dot {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
+  }
+  .monet-dot:hover { transform: scale(1.18); }
+  .monet-dot.active { border-color: var(--text); transform: scale(1.14); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-high);
+    color: var(--text);
+    padding: 8px 15px;
+    border-radius: var(--radius-pill);
+    font-size: 12.5px;
+    font-weight: 650;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s var(--ease);
+  }
+  .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn.primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: transparent;
+    box-shadow: 0 8px 24px var(--glow);
+  }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.tonal {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    border-color: transparent;
+  }
+  .btn.lg { padding: 12px 22px; font-size: 14px; }
+  .btn.sm { padding: 5px 11px; font-size: 11.5px; }
+  .icon-btn {
+    width: 34px; height: 34px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  /* ================= Hero Section ================= */
+  section.hero {
+    padding: 118px 0 64px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    border: 1px solid hsla(var(--seed-h), 70%, 70%, 0.28);
+  }
+  .eyebrow.subtle {
+    background: var(--surface-high);
+    color: var(--text-soft);
+    border-color: var(--border);
+  }
+  .pulse-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--tertiary);
+    box-shadow: 0 0 0 4px rgba(110, 231, 183, 0.22);
+  }
+  h1.hero-title {
+    margin: 0 0 16px;
+    font-size: clamp(36px, 5.2vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 850;
+  }
+  h1.hero-title .accent {
+    background: linear-gradient(125deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-desc {
+    margin: 0 0 28px;
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+  .hero-desc strong { color: var(--text); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .hero-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.2px;
+    color: var(--muted);
+  }
+  .hero-note code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--surface-high);
+    color: var(--text-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  /* Hero Showcase Visual Mosaic */
+  .hero-visual {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 18px;
+    border-radius: var(--radius-xl);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(22px);
+    box-shadow: var(--shadow-lg);
+  }
+  .hv-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: #0d1017;
+    cursor: zoom-in;
+    transition: transform 0.35s var(--ease), border-color 0.25s var(--ease);
+  }
+  .hv-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+  .hv-card.wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .hv-card.sub { aspect-ratio: 4 / 3; }
+  .hv-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hv-cap {
+    position: absolute;
+    left: 10px; bottom: 10px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(10, 12, 18, 0.72);
+    backdrop-filter: blur(8px);
+    color: #f3f6fb;
+    font-size: 11px;
+    font-weight: 650;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+  .kpi {
+    padding: 18px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .kpi:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  .kpi .num {
+    font-size: 24px;
+    font-weight: 850;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ================= Section Headers ================= */
+  section.block { padding: 72px 0; border-top: 1px solid var(--border); }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .sec-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 36px);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .sec-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 540px;
+  }
+
+  /* ================= Core 5 Highlights Bento ================= */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .hl-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.3s var(--ease), border-color 0.25s var(--ease);
+  }
+  .hl-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+  .hl-card.span-3 { grid-column: span 3; }
+  .hl-card.span-2 { grid-column: span 2; }
+  .hl-card.span-6 { grid-column: span 6; flex-direction: row; align-items: center; gap: 28px; }
+  .hl-media {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #0d1016;
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 9.4;
+    cursor: zoom-in;
+  }
+  .hl-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s var(--ease); }
+  .hl-card:hover .hl-media img { transform: scale(1.03); }
+  .hl-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 750;
+    color: var(--on-primary-container);
+    background: var(--primary-container);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+  }
+  .hl-tag.mint { background: rgba(110, 231, 183, 0.16); color: var(--tertiary); }
+  .hl-card h3 { margin: 0; font-size: 19px; letter-spacing: -0.015em; }
+  .hl-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .hl-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .hl-pill {
+    font-size: 11px;
+    color: var(--text-soft);
+    background: var(--surface-high);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+  }
+  .hl-diagram {
+    flex: 0 0 420px;
+    background: var(--surface-low);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+  }
+  .hl-copy { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+
+  /* ================= 24 Chapters Workbench ================= */
+  .chapters-toolbar {
+    position: sticky;
+    top: 74px;
+    z-index: 90;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    border-radius: var(--radius-lg);
+    background: var(--glass-strong);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(22px);
+    box-shadow: var(--shadow-sm);
+  }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; align-items: center; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-high);
+    color: var(--text-soft);
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    font-size: 12.2px;
+    font-weight: 650;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s var(--ease);
+  }
+  .chip:hover { border-color: var(--primary); color: var(--text); }
+  .chip.active {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: transparent;
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 240px;
+  }
+  .search-box svg {
+    position: absolute;
+    left: 12px;
+    width: 15px; height: 15px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 8px 32px 8px 36px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.8px;
+    outline: none;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 15px;
+    display: none;
+    padding: 2px 6px;
+  }
+  .search-clear.show { display: block; }
+  .match-stat {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .chapters-layout {
+    display: grid;
+    grid-template-columns: 276px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .chapters-layout.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .chapters-layout.sidebar-collapsed aside.toc { display: none; }
+
+  aside.toc {
+    position: sticky;
+    top: 152px;
+    max-height: calc(100vh - 172px);
+    overflow-y: auto;
+    padding: 14px;
+    border-radius: var(--radius-lg);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-sm);
+  }
+  aside.toc::-webkit-scrollbar { width: 5px; }
+  aside.toc::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+  .toc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 6px 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 750;
+  }
+  .toc-group-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    padding: 10px 8px 4px;
+    text-transform: uppercase;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12.2px;
+    line-height: 1.35;
+    transition: all 0.16s var(--ease);
+  }
+  .toc-item:hover { background: var(--surface-high); color: var(--text); }
+  .toc-item.active {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    font-weight: 700;
+  }
+  .toc-num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    opacity: 0.8;
+    min-width: 20px;
+  }
+  .toc-dot {
+    margin-left: auto;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .toc-dot.has-img { background: var(--tertiary); }
+  .toc-dot.no-img { background: var(--border-strong); }
+
+  /* Chapter Cards */
+  .chapters-list { display: flex; flex-direction: column; gap: 18px; }
+  .ch-card {
+    scroll-margin-top: 158px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 22px;
+    align-items: stretch;
+    transition: border-color 0.25s var(--ease), transform 0.28s var(--ease);
+  }
+  .ch-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .ch-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .ch-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .ch-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .ch-cat {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+  .ch-status {
+    font-size: 11px;
+    font-weight: 650;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .ch-status.real { color: var(--tertiary); border-color: rgba(110, 231, 183, 0.35); background: rgba(110, 231, 183, 0.08); }
+  .ch-status.missing { color: var(--warn); border-color: rgba(255, 213, 115, 0.32); background: rgba(255, 213, 115, 0.08); }
+
+  .ch-card h3 { margin: 0; font-size: 20px; line-height: 1.28; letter-spacing: -0.015em; }
+  .ch-summary { margin: 0; font-size: 13.6px; color: var(--text-soft); }
+  .ch-points {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .ch-points li::marker { color: var(--primary); }
+  .ch-points strong { color: var(--text-soft); }
+  .ch-subbox {
+    margin-top: auto;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface-low);
+    border: 1px solid var(--border);
+    font-size: 12.2px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ch-subbox strong { color: var(--text); }
+  .code-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .code-tag {
+    font-family: var(--font-mono);
+    font-size: 10.8px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-high);
+    color: var(--secondary);
+    border: 1px solid var(--border);
+  }
+
+  /* Chapter Media / Placeholder */
+  .ch-media-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .ch-media {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0d1017;
+    cursor: zoom-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ch-media.contain-bg {
+    background:
+      linear-gradient(45deg, #1b202b 25%, transparent 25%),
+      linear-gradient(-45deg, #1b202b 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1b202b 75%),
+      linear-gradient(-45deg, transparent 75%, #1b202b 75%),
+      #141822;
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  .ch-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s var(--ease);
+  }
+  .ch-media.contain-bg img { object-fit: contain; padding: 10px; }
+  .ch-media:hover img { transform: scale(1.03); }
+  .zoom-hint {
+    position: absolute;
+    right: 10px; top: 10px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(10, 12, 18, 0.72);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    opacity: 0.88;
+  }
+  .ch-cap {
+    font-size: 11.4px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .extra-shots { display: flex; flex-wrap: wrap; gap: 6px; }
+  .extra-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-high);
+    color: var(--text-soft);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.18s var(--ease);
+  }
+  .extra-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Clean Screenshot Placeholder */
+  .ch-placeholder {
+    flex: 1;
+    min-height: 220px;
+    border-radius: var(--radius-lg);
+    border: 1.5px dashed var(--border-strong);
+    background:
+      radial-gradient(circle at 50% 0%, var(--glow), transparent 70%),
+      var(--surface-low);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 22px 18px;
+    gap: 10px;
+    color: var(--muted);
+  }
+  .ph-icon {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ch-placeholder .ph-title { font-size: 13px; font-weight: 700; color: var(--text-soft); }
+  .ch-placeholder .ph-sub { font-size: 11.8px; max-width: 280px; line-height: 1.5; }
+  .ch-placeholder .ph-code {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--primary);
+    background: var(--surface-high);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .empty-state {
+    padding: 54px 20px;
+    text-align: center;
+    border-radius: var(--radius-xl);
+    border: 1px dashed var(--border-strong);
+    background: var(--surface-low);
+    color: var(--muted);
+    display: none;
+  }
+  .empty-state.show { display: block; }
+
+  /* ================= 36 Tools Matrix ================= */
+  .t36-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .t36-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .t36-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.2s var(--ease);
+    position: relative;
+  }
+  .t36-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .t36-top { display: flex; align-items: center; gap: 10px; }
+  .t36-glyph {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .t36-name { font-weight: 750; font-size: 14px; }
+  .t36-id { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+  .t36-new {
+    position: absolute;
+    right: 12px; top: 12px;
+    font-size: 10px;
+    font-weight: 850;
+    background: #ffe14d;
+    color: #15171c;
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+  .t36-params { font-size: 11.6px; color: var(--muted); line-height: 1.48; }
+
+  /* ================= Tables (Equivalence & Release & Coverage) ================= */
+  .table-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+  }
+  .table-scroll { overflow-x: auto; }
+  table.m3-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.m3-table th, table.m3-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.m3-table thead th {
+    background: var(--surface-high);
+    color: var(--text);
+    font-weight: 750;
+    font-size: 12.2px;
+    letter-spacing: 0.02em;
+  }
+  table.m3-table tbody tr:last-child td { border-bottom: none; }
+  table.m3-table tbody tr:hover td { background: hsla(var(--seed-h), 30%, 60%, 0.04); }
+  .mono { font-family: var(--font-mono); font-size: 11.8px; word-break: break-all; }
+
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cov-card {
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: var(--glass);
+    border: 1px solid var(--border);
+  }
+  .cov-card h3 { margin: 0 0 8px; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
+  .cov-card p { margin: 0 0 12px; font-size: 12.8px; color: var(--muted); }
+  .cov-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cov-tag {
+    font-size: 11.4px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-high);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+  }
+  .cov-tag.ok { border-color: rgba(110, 231, 183, 0.35); color: var(--tertiary); }
+  .cov-tag.miss { border-color: rgba(255, 213, 115, 0.35); color: var(--warn); }
+
+  /* ================= Footer ================= */
+  footer {
+    padding: 40px 0 64px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12.6px;
+  }
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .foot-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; }
+  .foot-brand img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+
+  /* ================= Floating Back-to-Top ================= */
+  .fab-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 46px; height: 46px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: all 0.25s var(--ease);
+  }
+  .fab-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .fab-top:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+  /* ================= Overlays: Lightbox & Release Modal ================= */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 7, 12, 0.86);
+    backdrop-filter: blur(12px);
+  }
+  .overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: min(94vw, 1240px);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .lightbox-img-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #0d1016;
+    max-height: 78vh;
+  }
+  .lightbox-img-wrap img {
+    display: block;
+    max-width: 92vw;
+    max-height: 78vh;
+    object-fit: contain;
+  }
+  .lb-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #edf1f8;
+    font-size: 13px;
+    background: rgba(18, 22, 32, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+  }
+  .lb-close {
+    position: fixed;
+    top: 20px; right: 24px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(18, 22, 32, 0.8);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .modal-card {
+    width: min(740px, 96vw);
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    padding: 26px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .modal-head h3 { margin: 0; font-size: 20px; }
+  .dl-box {
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface-low);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dl-box .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .dl-box h4 { margin: 0; font-size: 14.5px; }
+  .changelog-ul { margin: 8px 0 0; padding-left: 18px; font-size: 12.8px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+  .changelog-ul strong { color: var(--text-soft); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%) translateY(16px);
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--text);
+    color: var(--bg);
+    font-size: 12.5px;
+    font-weight: 700;
+    z-index: 400;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.24s var(--ease);
+    box-shadow: var(--shadow-lg);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ================= Video Showcase & Featured 4 Modules ================= */
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .demo-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .demo-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .video-box {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #090c12;
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 9;
+  }
+  .video-box video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    background: #090c12;
+  }
+  .demo-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.4px;
+    color: var(--text-soft);
+  }
+  .demo-step {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-high);
+    border: 1px solid var(--border);
+  }
+  .demo-arrow { color: var(--primary); font-weight: 800; }
+  .demo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.6px;
+    color: var(--muted);
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .timeline-hero-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 22px;
+    align-items: center;
+  }
+  .timeline-info h3 { margin: 0 0 8px; font-size: 19px; }
+  .timeline-info p { margin: 0 0 12px; font-size: 13.2px; color: var(--muted); }
+  .t36-card { cursor: pointer; }
+  .t36-card.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--glow);
+    background: var(--surface-high);
+  }
+  .t36-detail {
+    display: none;
+    margin-bottom: 16px;
+    padding: 16px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-low);
+    border: 1px solid var(--primary);
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .t36-detail.open { display: flex; }
+  .ch-video-box {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #090c12;
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 10.3;
+  }
+  .ch-video-box video { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  @media (max-width: 980px) {
+    .demo-grid { grid-template-columns: 1fr; }
+    .timeline-hero-card { grid-template-columns: 1fr; }
+  }
+
+  /* ================= Apple-style Scroll-Driven Device Reveal & Android Showcase ================= */
+  .android-section {
+    position: relative;
+  }
+  .android-ctrl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--glass-strong);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(22px);
+    box-shadow: var(--shadow-sm);
+  }
+  .android-tabs, .device-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .android-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 34px;
+    align-items: center;
+    padding: 36px 28px;
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(65% 55% at 30% 25%, hsla(343, 82%, 72%, 0.16), transparent 72%),
+      radial-gradient(50% 45% at 80% 75%, var(--glow), transparent 72%),
+      var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(22px);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    touch-action: pan-y;
+    --rp: 1;
+  }
+  .android-stage.landscape-mode {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+  }
+  .device-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    perspective: 1400px;
+    min-height: 490px;
+  }
+  .android-stage.landscape-mode .device-col {
+    min-height: 360px;
+  }
+  /* Titanium iPhone-style / Tablet-style Frame */
+  .device-frame {
+    position: relative;
+    width: 284px;
+    aspect-ratio: 1440 / 3168;
+    padding: 10px;
+    border-radius: 44px;
+    background: linear-gradient(145deg, #3c4252 0%, #171a22 48%, #2e3442 100%);
+    box-shadow:
+      0 32px 72px rgba(0, 0, 0, 0.56),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
+      inset 0 0 16px rgba(0, 0, 0, 0.65);
+    transform-style: preserve-3d;
+    transform:
+      translate3d(0, calc((1 - var(--rp)) * 38px), 0)
+      scale(calc(0.88 + var(--rp) * 0.12))
+      rotateX(calc((1 - var(--rp)) * 13deg))
+      rotateY(calc((1 - var(--rp)) * -14deg));
+    transition: width 0.48s var(--ease), aspect-ratio 0.48s var(--ease), border-radius 0.48s var(--ease), transform 0.08s linear;
+    user-select: none;
+    cursor: grab;
+  }
+  .device-frame:active { cursor: grabbing; }
+  .device-frame.is-landscape {
+    width: min(100%, 620px);
+    aspect-ratio: 3168 / 1440;
+    border-radius: 26px;
+    padding: 10px;
+  }
+  .device-island {
+    position: absolute;
+    top: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 21px;
+    border-radius: 999px;
+    background: #080a0f;
+    z-index: 6;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition: all 0.35s var(--ease);
+    pointer-events: none;
+  }
+  .device-frame.is-landscape .device-island {
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 44px;
+    opacity: 0.72;
+  }
+  .device-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 35px;
+    overflow: hidden;
+    background: #140f12;
+  }
+  .device-frame.is-landscape .device-screen {
+    border-radius: 18px;
+  }
+  /* Darkroom film latent base under reveal */
+  .device-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(226, 131, 158, 0.14), rgba(14, 16, 24, 0.94));
+    z-index: 1;
+  }
+  .device-screen img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: inset(0 0 calc((1 - var(--rp)) * 100%) 0);
+    filter: brightness(calc(0.65 + var(--rp) * 0.35)) contrast(calc(1.08 - var(--rp) * 0.08));
+    transition: opacity 0.25s ease;
+  }
+  /* Film scan-light sweep beam */
+  .device-scanline {
+    position: absolute;
+    left: 0; right: 0;
+    top: calc(var(--rp) * 100%);
+    height: 3px;
+    z-index: 4;
+    background: linear-gradient(90deg, transparent, #ffd2e1, #e2839e, #fff, #e2839e, transparent);
+    box-shadow: 0 0 22px 6px rgba(226, 131, 158, 0.65);
+    opacity: calc(1 - max(0, (var(--rp) - 0.96) * 25));
+    pointer-events: none;
+  }
+  .device-sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: linear-gradient(118deg, rgba(255,255,255,0.18) 0%, transparent 32%, transparent 68%, rgba(255,255,255,0.06) 100%);
+    pointer-events: none;
+    transform: translateX(calc((0.5 - var(--rp)) * 30%));
+  }
+  .device-frame.is-swiping img { opacity: 0.35; }
+  .device-caption-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 11.8px;
+    color: var(--muted);
+  }
+  .reveal-meter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-high);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-soft);
+  }
+
+  /* Staggered Info Cards next to device */
+  .android-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transform: translateY(calc((1 - var(--rp)) * 22px));
+    transition: transform 0.12s linear;
+  }
+  .android-info h3 {
+    margin: 0;
+    font-size: clamp(22px, 2.5vw, 28px);
+    letter-spacing: -0.02em;
+  }
+  .android-info > p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .a-feat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .a-feat-card {
+    padding: 13px 15px;
+    border-radius: var(--radius-md);
+    background: var(--surface-low);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: transform 0.35s var(--ease), border-color 0.25s var(--ease), opacity 0.35s var(--ease);
+  }
+  .a-feat-card:hover { border-color: #e2839e; transform: translateX(4px); }
+  .a-feat-card strong { font-size: 13.4px; color: var(--text); }
+  .a-feat-card span { font-size: 12.2px; color: var(--muted); }
+  .a-stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .a-stat-pill {
+    font-size: 11.4px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(226, 131, 158, 0.15);
+    color: #f3a6bc;
+    border: 1px solid rgba(226, 131, 158, 0.32);
+  }
+  html[data-theme="light"] .a-stat-pill {
+    background: rgba(226, 131, 158, 0.18);
+    color: #962f52;
+  }
+
+  /* 8-Shot Android Matrix */
+  .android-matrix-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 28px 0 14px;
+  }
+  .android-matrix-head h3 { margin: 0; font-size: 17px; }
+  .android-shot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .android-shot-grid.land-grid {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 14px;
+  }
+  .ashot-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: zoom-in;
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .ashot-card:hover { transform: translateY(-3px); border-color: #e2839e; }
+  .ashot-img-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #140f12;
+  }
+  .ashot-img-wrap.port { aspect-ratio: 1440 / 3168; max-height: 360px; margin: 0 auto; width: 100%; }
+  .ashot-img-wrap.land { aspect-ratio: 3168 / 1440; width: 100%; }
+  .ashot-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ashot-cap { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 0 2px; }
+  .ashot-cap strong { color: var(--text); }
+  .ashot-cap span { font-size: 10.8px; color: var(--muted); font-family: var(--font-mono); }
+
+  @media (max-width: 1020px) {
+    .android-stage, .android-stage.landscape-mode { grid-template-columns: 1fr; padding: 26px 18px; }
+    .device-col { min-height: 0; }
+    .device-frame { width: min(270px, 76vw); }
+    .device-frame.is-landscape { width: min(100%, 560px); }
+    .android-shot-grid { grid-template-columns: repeat(2, 1fr); }
+    .android-shot-grid.land-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .android-shot-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .device-frame, .android-info, .device-sheen { transform: none !important; }
+    .device-screen img { clip-path: inset(0 0 0 0) !important; filter: none !important; }
+    .device-scanline { display: none !important; }
+  }
+
+  /* ================= Global Pixel Scroll-Narrative Motion System ================= */
+  body { overflow-x: clip !important; }
+  .aura-bg {
+    transform: translate3d(0, var(--aura-shift), 0) scale(calc(1 + var(--hero-exit) * 0.08));
+    will-change: transform;
+  }
+
+  /* Hero masked line-by-line reveal on load */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+  .hero-line > span {
+    display: inline-block;
+    animation: heroLineReveal 0.86s var(--ease-pixel) both;
+  }
+  .hero-line:nth-child(2) > span { animation-delay: 0.12s; }
+  @keyframes heroLineReveal {
+    from { transform: translate3d(0, 108%, 0); opacity: 0.01; clip-path: inset(0 0 100% 0); }
+    to   { transform: translate3d(0, 0, 0); opacity: 1; clip-path: inset(0 0 0 0); }
+  }
+  .hero-visual {
+    transform: scale(calc(1 - var(--hero-exit) * 0.055)) translate3d(0, calc(var(--hero-exit) * 28px), 0);
+    border-radius: calc(28px - var(--hero-exit) * 10px);
+    transition: border-radius 0.12s linear;
+  }
+  .hero-copy-col {
+    transform: translate3d(0, calc(var(--hero-exit) * -18px), 0);
+    opacity: calc(1 - var(--hero-exit) * 0.28);
+  }
+  .kpi-strip .kpi {
+    --cp: 1;
+    transform: translate3d(0, calc((1 - var(--cp)) * 22px), 0) scale(calc(0.95 + var(--cp) * 0.05));
+    opacity: calc(0.32 + var(--cp) * 0.68);
+  }
+
+  /* Universal continuous scroll-linked stage base (NEVER stuck at opacity: 0) */
+  [data-scroll-stage] { --p: 1; }
+  [data-scroll-stage][data-active="1"] { will-change: transform, opacity, clip-path; }
+
+  .hl-card {
+    --cp: 1;
+    transform: translate3d(0, calc((1 - var(--cp)) * 26px), 0) scale(calc(0.96 + var(--cp) * 0.04));
+    opacity: calc(0.38 + var(--cp) * 0.62);
+    transition: border-color 0.28s var(--ease-pixel), box-shadow 0.28s var(--ease-pixel);
+  }
+  .hl-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.35), 0 0 0 1px hsla(var(--seed-h), 85%, 72%, 0.34), 0 0 32px var(--glow);
+    transform: translate3d(0, -4px, 0) scale(1.006);
+  }
+
+  /* Pixel-Style Sticky Stage + Segmented Scroll Captions for 4 Featured Demos */
+  .pixel-sticky-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .pixel-steps-col {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 8px 0 16px;
+  }
+  .demo-step-panel {
+    position: relative;
+    padding: 26px 24px;
+    min-height: 250px;
+    border-radius: var(--radius-xl);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 11px;
+    opacity: 0.56;
+    transform: translate3d(0, 0, 0) scale(0.985);
+    transition: opacity 0.38s var(--ease-pixel), transform 0.38s var(--ease-pixel), border-color 0.32s var(--ease-pixel), box-shadow 0.32s var(--ease-pixel);
+  }
+  .demo-step-panel::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 22px; bottom: 22px;
+    width: 3px;
+    border-radius: 99px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleY(0.2);
+    transition: opacity 0.32s var(--ease-pixel), transform 0.38s var(--ease-pixel);
+  }
+  .demo-step-panel:hover { opacity: 0.86; }
+  .demo-step-panel.is-current {
+    opacity: 1;
+    transform: translate3d(4px, 0, 0) scale(1);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm), 0 0 28px var(--glow);
+  }
+  .demo-step-panel.is-current::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  .demo-step-panel h3 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+  .demo-step-panel p { margin: 0; font-size: 13.4px; color: var(--muted); }
+  .demo-mobile-video { display: none; margin-top: 8px; }
+
+  .pixel-sticky-media {
+    position: sticky;
+    top: 96px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 18px;
+    backdrop-filter: blur(22px);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    --p: 0;
+  }
+  .sticky-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .sticky-stage-counter {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-container);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+  }
+  .sticky-video-stack {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #090c12;
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 9;
+  }
+  .sticky-vid-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.04);
+    transition: opacity 0.45s var(--ease-pixel), transform 0.55s var(--ease-pixel);
+  }
+  .sticky-vid-slide.is-current {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    z-index: 2;
+  }
+  .sticky-vid-slide video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .sticky-progress-rail {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--surface-high);
+    overflow: hidden;
+  }
+  .sticky-progress-fill {
+    height: 100%;
+    width: 25%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.35s var(--ease-pixel);
+  }
+
+  /* Android Sliding Pill Tabs */
+  .android-tabs {
+    position: relative;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-high);
+    border: 1px solid var(--border);
+    gap: 2px !important;
+  }
+  .android-tabs .chip {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--text-soft);
+    transition: color 0.28s var(--ease-pixel);
+  }
+  .android-tabs .chip.active { color: var(--on-primary); }
+  .tab-sliding-pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: 64px;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    box-shadow: 0 4px 16px var(--glow);
+    z-index: 1;
+    transition: transform 0.42s var(--ease-pixel), width 0.42s var(--ease-pixel);
+    pointer-events: none;
+  }
+  .android-info.is-switching {
+    opacity: 0.35;
+    transform: translate3d(0, 10px, 0) !important;
+  }
+
+  /* 24 Chapters continuous staggered reveal + smooth filter transition + Monet glow */
+  .ch-card {
+    --cp: 1;
+    transform: translate3d(0, calc((1 - var(--cp)) * 24px), 0) scale(calc(0.975 + var(--cp) * 0.025));
+    opacity: calc(0.36 + var(--cp) * 0.64);
+    transition: border-color 0.26s var(--ease-pixel), box-shadow 0.26s var(--ease-pixel);
+  }
+  .ch-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm), 0 0 0 1px hsla(var(--seed-h), 85%, 70%, 0.28), 0 0 26px var(--glow);
+    transform: translate3d(0, -3px, 0) scale(1);
+  }
+  .ch-card.filter-enter {
+    animation: cardFilterIn 0.42s var(--ease-pixel) both;
+  }
+  @keyframes cardFilterIn {
+    from { opacity: 0.15; transform: translate3d(0, 16px, 0) scale(0.97); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  /* 36 Tools & Release & Footer continuous masked reveals */
+  .timeline-hero-card, .table-card, .coverage-grid, .footer-reveal {
+    --cp: 1;
+    transform: translate3d(0, calc((1 - var(--cp)) * 24px), 0);
+    clip-path: inset(0 0 calc((1 - var(--cp)) * 10%) 0 round 22px);
+    opacity: calc(0.42 + var(--cp) * 0.58);
+  }
+  .t36-card {
+    --cp: 1;
+    transform: translate3d(0, calc((1 - var(--cp)) * 18px), 0) scale(calc(0.96 + var(--cp) * 0.04));
+    opacity: calc(0.40 + var(--cp) * 0.60);
+    transition: border-color 0.22s var(--ease-pixel), background-color 0.22s var(--ease-pixel), box-shadow 0.22s var(--ease-pixel);
+  }
+  .t36-card:hover {
+    background: var(--surface-high);
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px var(--glow);
+    filter: brightness(1.06);
+    transform: translate3d(0, -2px, 0) scale(1.01);
+  }
+
+  @media (max-width: 980px) {
+    .pixel-sticky-grid { grid-template-columns: 1fr; gap: 16px; }
+    .pixel-sticky-media { display: none; }
+    .demo-step-panel { min-height: 0; opacity: 1 !important; transform: none !important; }
+    .demo-step-panel::before { display: none; }
+    .demo-mobile-video { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-line > span, .ch-card.filter-enter { animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+    .aura-bg, .hero-visual, .hero-copy-col, .kpi-strip .kpi, .hl-card, .ch-card, .t36-card, .timeline-hero-card, .table-card, .coverage-grid, .footer-reveal, .device-frame, .android-info, .device-sheen {
+      transform: none !important;
+      opacity: 1 !important;
+      clip-path: none !important;
+    }
+    .sticky-vid-slide { transition: none !important; transform: none !important; }
+  }
+
+  /* ================= Responsive Breakpoints ================= */
+  @media (max-width: 1120px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+    .hl-card.span-3, .hl-card.span-2 { grid-column: span 3; }
+    .hl-card.span-6 { flex-direction: column; align-items: stretch; }
+    .hl-diagram { flex: 1 1 auto; }
+    .chapters-layout { grid-template-columns: 1fr; }
+    aside.toc { position: relative; top: 0; max-height: 340px; }
+    .t36-grid { grid-template-columns: repeat(3, 1fr); }
+    nav.top-links { display: none; }
+  }
+  @media (max-width: 780px) {
+    .ch-card { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr; }
+    .hl-card.span-3, .hl-card.span-2, .hl-card.span-6 { grid-column: span 1; }
+    .t36-grid { grid-template-columns: repeat(2, 1fr); }
+    .coverage-grid { grid-template-columns: 1fr; }
+    .monet-dots { display: none; }
+    .chapters-toolbar { top: 68px; }
+    .search-box { min-width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .t36-grid { grid-template-columns: 1fr; }
+    header.topbar { padding: 7px 10px; gap: 6px; }
+    .brand .ver-tag { display: none; }
+    section.hero { padding: 98px 0 42px; }
+    .ch-card { padding: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="aura-bg" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ================= Top Floating Glass Navigation ================= -->
+<header class="topbar">
+  <a href="#top" class="brand">
+    <img src="assets/app_icon.png" alt="Lucky Photo 图标" />
+    <span>Lucky Photo</span>
+    <span class="ver-tag">v1.0.9.8.8</span>
+  </a>
+  <nav class="top-links" aria-label="主导航">
+    <a href="#highlights">核心亮点</a>
+    <a href="#featured-demos">四大演示</a>
+    <a href="#android-showcase">Android 端</a>
+    <a href="#chapters">24 章全景</a>
+    <a href="#tools36">36 项修图工具</a>
+    <a href="#release">平台与发布</a>
+  </nav>
+  <div class="top-actions">
+    <div class="monet-dots" title="莫奈动态取色预设（与客户端 monet_theme.py 一致）">
+      <button class="monet-dot active" data-monet="blue" style="background:#6C9BFF" title="莫奈蓝 #6C9BFF" aria-label="莫奈蓝"></button>
+      <button class="monet-dot" data-monet="green" style="background:#5FBC8A" title="森语绿 #5FBC8A" aria-label="森语绿"></button>
+      <button class="monet-dot" data-monet="amber" style="background:#E3A84B" title="琥珀金 #E3A84B" aria-label="琥珀金"></button>
+      <button class="monet-dot" data-monet="rose" style="background:#E2839E" title="暮霞粉 #E2839E" aria-label="暮霞粉"></button>
+      <button class="monet-dot" data-monet="violet" style="background:#A18CFF" title="星夜紫 #A18CFF" aria-label="星夜紫"></button>
+      <button class="monet-dot" data-monet="cyan" style="background:#56B7C8" title="冰川青 #56B7C8" aria-label="冰川青"></button>
+    </div>
+    <button class="btn icon-btn" id="btnTheme" title="切换暗色 / 亮色主题" aria-label="切换主题">
+      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+    <button class="btn primary sm" data-open-dl>下载 / 版本说明</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= Hero 首屏 ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy-col">
+          <div class="hero-badges">
+            <span class="eyebrow"><span class="pulse-dot"></span>Android &amp; Windows 双端同源</span>
+            <span class="eyebrow subtle">v1.0.9.8.8 · Build 51 · 2026-12-22</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-line"><span>离线优先的</span></span>
+            <span class="hero-line"><span class="accent">专业影像工作台</span></span>
+          </h1>
+          <p class="hero-desc">
+            采用 <strong>Material Design 3 + 莫奈动态取色</strong>美学，完整打通本地图库管理、<strong>36 项仿 Snapseed 修图与非破坏性编辑栈</strong>、<strong>IS-Net FP16 离线主体破框 v2</strong>、<strong>三档颜色反转快门</strong>、<strong>LPR2 3D 立体树融合二维码</strong>，以及已通过双向闭环实测的 <strong>LocalSend v2.1 双端极速互传</strong>。
+          </p>
+          <div class="hero-cta">
+            <a class="btn primary lg" href="#chapters">
+              浏览全部 24 章
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <button class="btn tonal lg" data-open-dl>
+              下载 / 版本说明（v1.0.9.8.8）
+            </button>
+          </div>
+          <div class="hero-note">
+            <span>全部功能严格对齐本地源码</span>
+            <code>windows_desktop/ui/</code>
+            <code>windows_desktop/core/</code>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hv-card wide" data-lb="assets/oob_cinema_65_24.png" data-cap="主体破框 v2 · 65:24 宽幅裁背景破框输出（零主体放大，严格 1:1 对齐）">
+            <img src="assets/oob_cinema_65_24.png" alt="主体破框 v2 65:24 输出" />
+            <span class="hv-cap">主体破框 v2 · 65:24</span>
+          </div>
+          <div class="hv-card sub" data-lb="assets/ultra_wide_after.jpg" data-cap="ULTRA_WIDE_FRAME 超宽幅取景相框局部颜色反转输出（外框静止不反转）">
+            <img src="assets/ultra_wide_after.jpg" alt="超宽幅取景相框反转" />
+            <span class="hv-cap">超宽幅局部反转</span>
+          </div>
+          <div class="hv-card sub" data-lb="assets/recipe_card_dark.png" data-cap="LPR2 离线无损配方扫码接力卡（CRC-16/CRC32 校验）">
+            <img src="assets/recipe_card_dark.png" alt="LPR2 配方二维码卡" />
+            <span class="hv-cap">LPR2 配方卡</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi"><div class="num">24</div><div class="lbl">全景功能章节</div></div>
+        <div class="kpi"><div class="num">36</div><div class="lbl">仿 Snapseed 工具（9×4）</div></div>
+        <div class="kpi"><div class="num">86.46 MB</div><div class="lbl">IS-Net FP16 离线模型</div></div>
+        <div class="kpi"><div class="num">3 档</div><div class="lbl">颜色反转快门模式</div></div>
+        <div class="kpi"><div class="num">v2.1</div><div class="lbl">LocalSend 双向互传协议</div></div>
+        <div class="kpi"><div class="num">Build 51</div><div class="lbl">Android &amp; Win 对齐</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 核心五大亮点高亮区 ================= -->
+  <section class="block" id="highlights">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Flagship Highlights</div>
+          <h2>五大核心技术亮点</h2>
+        </div>
+        <p>聚焦 Lucky Photo 最具辨识度的离线影像能力与双端互联工程实现，每项均直链本地真实输出预览或协议参数。</p>
+      </div>
+
+      <div class="bento">
+        <!-- 1. 主体破框 v2 -->
+        <article class="hl-card span-3">
+          <div class="hl-media" data-lb="assets/oob_cinema_65_24.png" data-cap="主体破框 v2 · 离线 IS-Net FP16 分割 + 严格 1:1 裁背景（零主体放大）">
+            <img src="assets/oob_cinema_65_24.png" alt="主体破框 v2" />
+          </div>
+          <span class="hl-tag">核心亮点 01 · 离线 AI</span>
+          <h3>主体破框 v2（离线 AI 分割）</h3>
+          <p>内置 <code>isnet-general-use-fp16.onnx</code>（按需懒加载，不阻塞冷启动），1024×1024 推理、严格 1:1 裁背景绝不放大主体；配备 AI 涂抹 ROI（外扩 20%）局部补全、脏矩形增量撤销栈与 SHA-256 持久化记忆（LRU 20 张 / 128 MB）。</p>
+          <div class="hl-pills">
+            <span class="hl-pill">IS-Net FP16</span>
+            <span class="hl-pill">65:24 / 2.63:1</span>
+            <span class="hl-pill">透明 PNG + Alpha</span>
+          </div>
+        </article>
+
+        <!-- 2. 三档颜色反转快门 -->
+        <article class="hl-card span-3">
+          <div class="hl-media" data-lb="assets/ultra_wide_after.jpg" data-cap="颜色反转快门 · ULTRA_WIDE_FRAME 超宽幅镂空取景相框（3168×1440，仅视口内负片反转）">
+            <img src="assets/ultra_wide_after.jpg" alt="三档颜色反转快门" />
+          </div>
+          <span class="hl-tag">核心亮点 02 · 胶片快门</span>
+          <h3>三档颜色反转快门（65:24 / 超宽幅 / 全画幅）</h3>
+          <p>1:1 复刻 Android <code>XpanColorMath</code> 负片矩阵与 <code>ease_develop_back</code> 显影曲线，三档模式状态完全隔离：<code>CINE_65_24</code>、<code>ULTRA_WIDE_FRAME</code>（外框刻度静止不反转）与 <code>FULL_FRAME</code>。触发 55ms 快门脉冲与 44.1kHz 机械快门音效。</p>
+          <div class="hl-pills">
+            <span class="hl-pill">55ms 脉冲</span>
+            <span class="hl-pill">44.1kHz / 105ms</span>
+            <span class="hl-pill">MP4 / GIF / JPEG</span>
+          </div>
+        </article>
+
+        <!-- 3. 36 项仿 Snapseed 全量修图 -->
+        <article class="hl-card span-3">
+          <div class="hl-media" data-lb="assets/pair1_vs_snapseed.jpg" data-cap="36 项修图工具与 Snapseed 真实成片像素差异实测（SSIM=0.9425）">
+            <img src="assets/pair1_vs_snapseed.jpg" alt="36 项仿 Snapseed 修图对比" />
+          </div>
+          <span class="hl-tag">核心亮点 03 · 专业修图</span>
+          <h3>36 项仿 Snapseed 全量修图与非破坏性编辑栈</h3>
+          <p>完整 9×4 工具矩阵（优化 11 / 修正 9 / 样式 16），支持画布手势（上下切换子参数、左右调值）、单调样条曲线、三路调色色轮、8 色系 HSL、LRC 布尔多图层蒙版栈、跨会话命名快照与虚拟副本对比。</p>
+          <div class="hl-pills">
+            <span class="hl-pill">Proxy 1080 / 60fps</span>
+            <span class="hl-pill">命名快照 &amp; 虚拟副本</span>
+            <span class="hl-pill">SSIM 0.9425</span>
+          </div>
+        </article>
+
+        <!-- 4. LPR2 3D 立体树融合二维码 -->
+        <article class="hl-card span-3">
+          <div class="hl-media" data-lb="assets/recipe_card_dark.png" data-cap="LPR2 无损配方码卡片（支持 6 套莫奈色系 + 3D 体素树 360° 预览与 90° 俯视识码）">
+            <img src="assets/recipe_card_dark.png" alt="LPR2 3D 立体树融合二维码" />
+          </div>
+          <span class="hl-tag">核心亮点 04 · 配方接力</span>
+          <h3>LPR2 3D 立体树融合二维码</h3>
+          <p>1:1 移植 Android <code>RecipeCompactCodec</code> + <code>RecipeMonetTreeQr</code>：二进制头 + CRC-16/CCITT + RFC 1951 Deflate + Base45，6 套莫奈预设与底图取色融合（Photo-Blend / Photo-Exact），支持 360° 拖拽旋转与 90° 俯视识码。</p>
+          <div class="hl-pills">
+            <span class="hl-pill">LPR2 Base45</span>
+            <span class="hl-pill">7 CanopyClusters</span>
+            <span class="hl-pill">8×8 定位保护区</span>
+          </div>
+        </article>
+
+        <!-- 5. LocalSend v2.1 双端极速互传 -->
+        <article class="hl-card span-6">
+          <div class="hl-copy">
+            <span class="hl-tag mint"><span class="pulse-dot"></span>核心亮点 05 · 已通过双向闭环实测</span>
+            <h3>LocalSend v2.1 双端极速互传（Android ↔ Windows）</h3>
+            <p>单端口（默认 <code>53317</code>，冲突自动退避 <code>53318..53330</code>）支持 HTTP/HTTPS 自动探测与自签名 X.509 DER SHA-256 指纹校验；过滤 VMware/WSL/Hyper-V/Clash TUN 等虚拟网卡，采用 128KB/64KB 分块零整文件内存流式传输、最多 3 次自动重试、秒传去重与原图 EXIF 无损落盘。</p>
+            <div class="hl-pills">
+              <span class="hl-pill">UDP 224.0.0.167:53317</span>
+              <span class="hl-pill">128KB/64KB 流式</span>
+              <span class="hl-pill">SHA-256 全量校验</span>
+              <span class="hl-pill">LP-XXXX 配对码 + LPX1 码</span>
+            </div>
+          </div>
+          <div class="hl-diagram" aria-label="LocalSend v2.1 互传协议示意图">
+            <svg viewBox="0 0 380 176" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="linkGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.35"/>
+                  <stop offset="50%" stop-color="#6ee7b7" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0.35"/>
+                </linearGradient>
+              </defs>
+              <!-- Android Box -->
+              <rect x="8" y="28" width="110" height="120" rx="18" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+              <rect x="20" y="42" width="86" height="62" rx="10" fill="var(--primary-container)"/>
+              <text x="63" y="69" text-anchor="middle" fill="var(--on-primary-container)" font-size="11" font-weight="700">Android</text>
+              <text x="63" y="85" text-anchor="middle" fill="var(--on-primary-container)" font-size="9" font-family="monospace">targetSdk 37</text>
+              <text x="63" y="126" text-anchor="middle" fill="var(--muted)" font-size="9.5">ForegroundService</text>
+              <text x="63" y="139" text-anchor="middle" fill="var(--tertiary)" font-size="8.5" font-weight="700">连拍快发 (3张)</text>
+              <!-- Center Protocol Arrows -->
+              <line x1="126" y1="56" x2="254" y2="56" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="5 4"/>
+              <polygon points="252,51 260,56 252,61" fill="#6ee7b7"/>
+              <line x1="254" y1="90" x2="126" y2="90" stroke="var(--primary)" stroke-width="2"/>
+              <polygon points="128,85 120,90 128,95" fill="var(--primary)"/>
+              <text x="190" y="46" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700">UDP 多播发现 / register</text>
+              <text x="190" y="79" text-anchor="middle" fill="var(--tertiary)" font-size="9.5" font-weight="700">HTTP/HTTPS :53317</text>
+              <rect x="132" y="106" width="116" height="40" rx="10" fill="var(--surface-high)" stroke="var(--border)"/>
+              <text x="190" y="123" text-anchor="middle" fill="var(--text-soft)" font-size="9" font-weight="700">128KB 流式 · 重试≤3</text>
+              <text x="190" y="136" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="monospace">SHA-256 · 零内存爆栈</text>
+              <!-- Windows Box -->
+              <rect x="262" y="28" width="110" height="120" rx="18" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+              <rect x="274" y="42" width="86" height="62" rx="10" fill="var(--primary-container)"/>
+              <text x="317" y="69" text-anchor="middle" fill="var(--on-primary-container)" font-size="11" font-weight="700">Windows</text>
+              <text x="317" y="85" text-anchor="middle" fill="var(--on-primary-container)" font-size="9" font-family="monospace">Desktop v2.1</text>
+              <text x="317" y="126" text-anchor="middle" fill="var(--muted)" font-size="9.5">一键放行防火墙</text>
+              <text x="317" y="139" text-anchor="middle" fill="var(--tertiary)" font-size="8.5" font-weight="700">ARP/网关优先扫描</text>
+              <text x="190" y="166" text-anchor="middle" fill="var(--muted)" font-size="9">第二轨兜底：移动热点 · LPX1 二维码 · 系统分享</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 四大特色功能详情 + Pixel Sticky 滚动舞台 ================= -->
+  <section class="block" id="featured-demos" data-scroll-stage="sticky-demos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Pixel-Style Scroll Narrative · H.264 MP4</div>
+          <h2>四大特色功能 · 原图到成片滚动舞台</h2>
+        </div>
+        <p>左侧分步文案随滚动实时切换并高亮，右侧 <code>sticky</code> 视频舞台同步缩放交叉淡入；点击任意文案卡片亦可直接切换演示。</p>
+      </div>
+
+      <div class="pixel-sticky-grid">
+        <!-- Left Segmented Scroll Captions -->
+        <div class="pixel-steps-col" id="demoStepsCol">
+          <article class="demo-step-panel is-current" data-demo-idx="0" id="demo-inversion">
+            <span class="hl-tag">特色演示 01 · XpanColorMath</span>
+            <h3>反转快门（65:24 / 超宽幅 / 全画幅）</h3>
+            <div class="demo-steps">
+              <span class="demo-step">原图取景</span><span class="demo-arrow">→</span>
+              <span class="demo-step">55ms 快门脉冲</span><span class="demo-arrow">→</span>
+              <span class="demo-step">框内负片反转</span><span class="demo-arrow">→</span>
+              <span class="demo-step">显影回正导出</span>
+            </div>
+            <p>完整展示 <code>CINE_65_24</code>、<code>ULTRA_WIDE_FRAME</code>（<code>xiangkuang_frame.png</code> 外框刻度静止不反转）与 <code>FULL_FRAME</code> 三档隔离模式，配合 44.1kHz / 105ms 合成两段式机械快门音效。</p>
+            <div class="demo-mobile-video video-box">
+              <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_inversion_shutter_poster.jpg"><source src="assets/videos/demo_inversion_shutter.mp4" type="video/mp4" /></video>
+            </div>
+            <div class="demo-meta">
+              <span class="mono">1280×720 · 24fps · 7.83s · H.264</span>
+              <a class="btn sm tonal" href="#ch-15">跳转第 15 章</a>
+            </div>
+          </article>
+
+          <article class="demo-step-panel" data-demo-idx="1" id="demo-oob">
+            <span class="hl-tag mint">特色演示 02 · IS-Net FP16</span>
+            <h3>图片破框（主体破框 v2）</h3>
+            <div class="demo-steps">
+              <span class="demo-step">高分原图</span><span class="demo-arrow">→</span>
+              <span class="demo-step">ONNX 离线分割</span><span class="demo-arrow">→</span>
+              <span class="demo-step">1:1 裁背景出框</span><span class="demo-arrow">→</span>
+              <span class="demo-step">透明 PNG / Alpha</span>
+            </div>
+            <p>实跑本地 <code>isnet-general-use-fp16.onnx</code>（1024×1024）生成精确毛发 Alpha 蒙版，展示上裁背景 0%→24% 动态收缩压暗过程，严格保持主体零放大。</p>
+            <div class="demo-mobile-video video-box">
+              <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_oob_v2_process_poster.jpg"><source src="assets/videos/demo_oob_v2_process.mp4" type="video/mp4" /></video>
+            </div>
+            <div class="demo-meta">
+              <span class="mono">1280×720 · 24fps · 6.50s · H.264</span>
+              <a class="btn sm tonal" href="#ch-13">跳转第 13 章</a>
+            </div>
+          </article>
+
+          <article class="demo-step-panel" data-demo-idx="2" id="demo-flash">
+            <span class="hl-tag">特色演示 03 · 节拍合成</span>
+            <h3>图片快闪（多图转场合成）</h3>
+            <div class="demo-steps">
+              <span class="demo-step">6 图批量导入</span><span class="demo-arrow">→</span>
+              <span class="demo-step">宽幅相框叠加</span><span class="demo-arrow">→</span>
+              <span class="demo-step">节拍闪烁转场</span><span class="demo-arrow">→</span>
+              <span class="demo-step">MP4 / GIF 导出</span>
+            </div>
+            <p>从 <code>D:\lucky photo\例图\</code> 选取 6 张真实样图，叠加 <code>wide_flash_frame.png</code> 透明宽幅快门框与微白闪脉冲，演示最多 12 张素材的节拍快闪合成链路。</p>
+            <div class="demo-mobile-video video-box">
+              <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_photo_flash_poster.jpg"><source src="assets/videos/demo_photo_flash.mp4" type="video/mp4" /></video>
+            </div>
+            <div class="demo-meta">
+              <span class="mono">1280×720 · 24fps · 6.00s · H.264</span>
+              <a class="btn sm tonal" href="#ch-17">跳转第 17 章</a>
+            </div>
+          </article>
+
+          <article class="demo-step-panel" data-demo-idx="3" id="demo-tree3d">
+            <span class="hl-tag mint">特色演示 04 · LPR2 体素树</span>
+            <h3>3D 树（LPR2 立体树融合二维码）</h3>
+            <div class="demo-steps">
+              <span class="demo-step">配方打包 Base45</span><span class="demo-arrow">→</span>
+              <span class="demo-step">莫奈取色融合</span><span class="demo-arrow">→</span>
+              <span class="demo-step">360° 轨道旋转</span><span class="demo-arrow">→</span>
+              <span class="demo-step">90° 俯视扫码</span>
+            </div>
+            <p>注：工程中无「3D 书」模块，对应功能为「<strong>3D 树</strong>」。本视频演示完整编解码与投影流程；第 20 章另附 <strong>Windows Qt 实机弹窗操作录屏</strong>。</p>
+            <div class="demo-mobile-video video-box">
+              <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_lpr2_3d_tree_flow_poster.jpg"><source src="assets/videos/demo_lpr2_3d_tree_flow.mp4" type="video/mp4" /></video>
+            </div>
+            <div class="demo-meta">
+              <span class="mono">1280×720 · 24fps · 5.58s · H.264</span>
+              <a class="btn sm tonal" href="#ch-20">看 Qt 实机录屏</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right Sticky Synchronized Video Stage -->
+        <div class="pixel-sticky-media" id="stickyMediaStage">
+          <div class="sticky-stage-head">
+            <span class="sticky-stage-counter" id="stickyCounter">01 / 04</span>
+            <strong id="stickyTitle" style="color:var(--text);font-size:13.5px">反转快门（65:24 / 超宽幅 / 全画幅）</strong>
+            <a class="btn sm tonal" id="stickyJump" href="#ch-15">跳转章节</a>
+          </div>
+          <div class="sticky-video-stack">
+            <div class="sticky-vid-slide is-current" data-slide-idx="0">
+              <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_inversion_shutter_poster.jpg">
+                <source src="assets/videos/demo_inversion_shutter.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="sticky-vid-slide" data-slide-idx="1">
+              <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_oob_v2_process_poster.jpg">
+                <source src="assets/videos/demo_oob_v2_process.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="sticky-vid-slide" data-slide-idx="2">
+              <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_photo_flash_poster.jpg">
+                <source src="assets/videos/demo_photo_flash.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="sticky-vid-slide" data-slide-idx="3">
+              <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_lpr2_3d_tree_flow_poster.jpg">
+                <source src="assets/videos/demo_lpr2_3d_tree_flow.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+          <div class="sticky-progress-rail"><div class="sticky-progress-fill" id="stickyProgressFill"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.6px;color:var(--muted)">
+            <span id="stickyMeta" class="mono">1280×720 · 24fps · 7.83s · H.264</span>
+            <span>向下滚动切换下一演示 ↓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 苹果风滑动成像样机动画 + Android 手机/横屏平板展示区 ================= -->
+  <section class="block android-section" id="android-showcase">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Scroll-Driven Device Reveal · Android v1.0.9.8.8</div>
+          <h2>Android 手机端与横屏平板展示（滑动成像）</h2>
+        </div>
+        <p>完整接入本地 <code>D:\lucky photo\手机版截图\</code> 全部 8 张实机截图（4 张竖屏 + 4 张横屏平板），滚动页面触发暗房扫光显影与三维回正动画，支持左右滑动或切换形态。</p>
+      </div>
+
+      <div class="android-ctrl-bar">
+        <div class="android-tabs" id="androidTabBtns">
+          <span class="tab-sliding-pill" id="androidTabPill" aria-hidden="true"></span>
+          <button class="chip active" data-atab="gallery">影像</button>
+          <button class="chip" data-atab="collections">合集</button>
+          <button class="chip" data-atab="workshop">创作工坊</button>
+          <button class="chip" data-atab="profile">我的</button>
+        </div>
+        <div class="device-toggle">
+          <button class="btn sm tonal" id="btnOrientPort">竖屏手机</button>
+          <button class="btn sm" id="btnOrientLand">横屏平板</button>
+          <button class="btn sm" id="btnApplyMonetPink" title="切换至与 Android 截图一致的莫奈粉主题">体验莫奈粉</button>
+          <a class="btn sm" href="#chapters">切换 Windows 24 章</a>
+        </div>
+      </div>
+
+      <div class="android-stage" id="androidStage">
+        <div class="device-col">
+          <div class="device-frame" id="deviceFrame" title="左右拖动可切换页面">
+            <div class="device-island"></div>
+            <div class="device-screen">
+              <img id="deviceImg" src="assets/android/android_port_gallery.jpg" alt="Android 影像页实机截图" />
+              <div class="device-scanline"></div>
+              <div class="device-sheen"></div>
+            </div>
+          </div>
+          <div class="device-caption-bar">
+            <button class="btn sm" id="btnPrevAtab" title="上一页">←</button>
+            <span class="reveal-meter">显影进度 <strong id="revealPct">100%</strong></span>
+            <button class="btn sm" id="btnReplayReveal">重播显影</button>
+            <button class="btn sm" id="btnZoomDevice">灯箱放大</button>
+            <button class="btn sm" id="btnNextAtab" title="下一页">→</button>
+          </div>
+        </div>
+
+        <div class="android-info" id="androidInfo">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span class="eyebrow" style="background:rgba(226,131,158,0.18);color:#f3a6bc;border-color:rgba(226,131,158,0.38)">Android · v1.0.9.8.8</span>
+            <span class="eyebrow subtle" id="androidOrientBadge">竖屏 1440×3168</span>
+          </div>
+          <h3 id="androidTitle">影像 · 时间线与角标筛选</h3>
+          <p id="androidDesc">按拍摄日期自动分组，集成搜索、个人头像入口与多维角标筛选芯片，实时标注实况 LIVE、RAW/DNG 与视频资源。</p>
+          <div class="a-stat-row" id="androidStats"></div>
+          <div class="a-feat-list" id="androidFeats"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px;font-size:12px;color:var(--muted)">
+            <span>💡 在样机屏幕上<strong>左右拖动</strong>或点击上方标签切换四大页面，向下滚动页面体验暗房扫光显影。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 全部 8 张实机截图矩阵 -->
+      <div class="android-matrix-head">
+        <h3>竖屏手机实机图集（4 张 · 1440×3168）</h3>
+        <span style="font-size:12px;color:var(--muted)">点击任意卡片可灯箱放大检视细节</span>
+      </div>
+      <div class="android-shot-grid" id="androidPortGrid"></div>
+
+      <div class="android-matrix-head">
+        <h3>横屏平板 / 折叠屏实机图集（4 张 · 3168×1440 · NavigationRail）</h3>
+        <span style="font-size:12px;color:var(--muted)">横屏自动切换左侧固定导航轨，画布最大化</span>
+      </div>
+      <div class="android-shot-grid land-grid" id="androidLandGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 24 章全景功能目录与详情区 ================= -->
+  <section class="block" id="chapters">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Full 24-Chapter Panorama</div>
+          <h2>24 章全景功能目录与详情</h2>
+        </div>
+        <p>完整梳理自 Windows 端真实源码（<code>windows_desktop/ui/</code> &amp; <code>core/</code>）与发布清单。已补齐全部 7 张实机 Qt 高清截图与第 20 章「3D 树」实机操作录屏，点击任意图片可灯箱放大。</p>
+      </div>
+
+      <div class="chapters-toolbar">
+        <div class="filter-chips" id="catChips">
+          <button class="chip active" data-cat="all">全部 (24)</button>
+          <button class="chip" data-cat="gallery">图库与工作台 (5)</button>
+          <button class="chip" data-cat="edit">修图与调色 (7)</button>
+          <button class="chip" data-cat="ai">AI 与胶片创意 (7)</button>
+          <button class="chip" data-cat="sync">同步与互传 (5)</button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="搜索章节、工具、快捷键、源码..." autocomplete="off" />
+          <button class="search-clear" id="searchClear" title="清空搜索">×</button>
+        </div>
+        <span class="match-stat" id="matchStat">显示 24 / 24 章</span>
+        <button class="btn sm" id="btnToggleToc" title="折叠或展开左侧目录">折叠目录</button>
+      </div>
+
+      <div class="chapters-layout" id="chaptersLayout">
+        <aside class="toc" id="tocSidebar" aria-label="24 章快速目录">
+          <div class="toc-head">
+            <span>章节导航</span>
+            <span style="font-size:10.5px;color:var(--muted);font-weight:600">● 含实测图</span>
+          </div>
+          <div id="tocList"></div>
+        </aside>
+
+        <div>
+          <div class="chapters-list" id="chaptersList"></div>
+          <div class="empty-state" id="emptyState">
+            <p style="margin:0 0 12px;font-size:14.5px;font-weight:700;color:var(--text-soft)">未找到匹配该筛选或关键词的章节</p>
+            <button class="btn tonal sm" id="btnResetFilters">重置筛选与搜索</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 36 项仿 Snapseed 工具全表 ================= -->
+  <section class="block" id="tools36">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Exact 9×4 Matrix · core/pro_tools_36.py</div>
+          <h2>36 项仿 Snapseed 修图工具完整索引与分步演示</h2>
+        </div>
+        <p>上方为实拍样图连续 5 步真实调色的时间轴风格演示视频；下方严格按 <code>TOOLS_36</code> 顺序提供分类筛选、检索与点击定位。</p>
+      </div>
+
+      <div class="timeline-hero-card">
+        <div class="video-box">
+          <video controls muted loop playsinline preload="metadata" poster="assets/videos/demo_tools36_timeline_poster.jpg">
+            <source src="assets/videos/demo_tools36_timeline.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="timeline-info">
+          <span class="hl-tag" style="margin-bottom:10px">实操时间轴演示 · EditStack36</span>
+          <h3>5 步连续修图时间轴对比</h3>
+          <p>选用 <code>D:\lucky photo\例图\IMG_20261208_125823.jpg</code> 实跑 <code>EditStack36</code> 管线，采用类似 NLE 剪辑软件的多轨时间轴与划像对比展现每一步叠加前后的变化与当前参数。</p>
+          <div class="demo-steps" style="margin-bottom:14px">
+            <span class="demo-step">原图</span><span class="demo-arrow">→</span>
+            <span class="demo-step">S1 调整图片</span><span class="demo-arrow">→</span>
+            <span class="demo-step">S2 突出细节</span><span class="demo-arrow">→</span>
+            <span class="demo-step">S3 曲线</span><span class="demo-arrow">→</span>
+            <span class="demo-step">S4 粗粒胶片</span><span class="demo-arrow">→</span>
+            <span class="demo-step">S5 晕影</span>
+          </div>
+          <div class="mono" style="color:var(--muted);font-size:11.5px">demo_tools36_timeline.mp4 · 1280×720 · 24fps · 9.25s · H.264</div>
+        </div>
+      </div>
+
+      <div class="t36-detail" id="t36Detail">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <strong id="t36DetTitle" style="font-size:15.5px"></strong>
+            <span id="t36DetBadge" class="ch-cat"></span>
+            <span id="t36DetId" class="mono" style="color:var(--muted)"></span>
+          </div>
+          <div id="t36DetParams" style="font-size:12.6px;color:var(--muted)"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a id="t36DetJump" class="btn sm primary" href="#ch-06">定位关联章节</a>
+          <button class="btn sm" id="t36DetClose">收起</button>
+        </div>
+      </div>
+      <div class="t36-bar">
+        <button class="chip active" data-tcat="ALL">全部 (36)</button>
+        <button class="chip" data-tcat="REFINE">优化 REFINE (11)</button>
+        <button class="chip" data-tcat="FIX">修正 FIX (9)</button>
+        <button class="chip" data-tcat="STYLE">样式 STYLE (16)</button>
+        <div class="search-box" style="margin-left:auto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="t36Search" placeholder="检索工具名或参数..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="t36-grid" id="t36Grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 跨端等价映射、发布规格与截图盘点 ================= -->
+  <section class="block" id="release">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Equivalence, Release &amp; Coverage</div>
+          <h2>跨端等价映射、发布规格与截图覆盖清单</h2>
+        </div>
+        <p>数据直读自 <code>core/sync_manager.py</code>、<code>core/version.py</code> 与本地构建产物元数据。</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="m3-table">
+            <thead>
+              <tr>
+                <th style="width:24%">功能模块</th>
+                <th style="width:36%">Android 端实现</th>
+                <th style="width:40%">Windows 桌面端等价方案</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google Drive 同步</strong><br /><span style="color:var(--muted);font-size:11.5px">drive.file + SHA-256 去重</span></td>
+                <td>Play Services OAuth + Google Drive API</td>
+                <td>浏览器打开 Google Drive Web + 本地镜像目录 SHA-256 去重扫描与 JSON 清单同步</td>
+              </tr>
+              <tr>
+                <td><strong>本地收藏夹双向同步</strong></td>
+                <td>MediaStore / OPPO 收藏字段读写</td>
+                <td><span class="mono">~/.lucky_photo_desktop/library_state.json</span> + 指定本地目录双向收藏清单同步</td>
+              </tr>
+              <tr>
+                <td><strong>Shizuku 特权能力</strong></td>
+                <td>Shizuku ADB Binder 跨进程权限（Android 独有）</td>
+                <td>桌面端无此限制，直接通过 Windows 文件系统 API 读写用户授权目录</td>
+              </tr>
+              <tr>
+                <td><strong>主体破框 v2 (IS-Net FP16)</strong></td>
+                <td>onnxruntime-android 1.32.0 + AGSL RuntimeShader</td>
+                <td>onnxruntime 1.32.0 (CPUExecutionProvider) 复用同一 <span class="mono">isnet-general-use-fp16.onnx</span></td>
+              </tr>
+              <tr>
+                <td><strong>颜色反转快门</strong><br /><span style="color:var(--muted);font-size:11.5px">65:24 / ULTRA_WIDE_FRAME</span></td>
+                <td>Compose 视口 + <span class="mono">xiangkuang_frame.png</span> + 自研快门音效</td>
+                <td>复用同一 <span class="mono">xiangkuang_frame.png</span> / <span class="mono">wide_flash_frame.png</span> + 本地机械快门 WAV 音效</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="m3-table">
+            <thead>
+              <tr>
+                <th>发布产物（v1.0.9.8.8 · Build 51）</th>
+                <th>文件大小</th>
+                <th>校验 / 说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Android 正式包</strong><br /><span class="mono">LuckyPhoto-v1.0.9.8.8.apk</span></td>
+                <td>340,778,589 B<br /><span style="color:var(--muted);font-size:11.5px">≈ 325.00 MB</span></td>
+                <td>SHA-256：<span class="mono">fc7afc5e0323471c4756448e2a12696b943ec01538d8ce62da69bafe65e60ed6</span></td>
+              </tr>
+              <tr>
+                <td><strong>Windows 便携包</strong><br /><span class="mono">LuckyPhoto-Windows-1.0.9.8.8-Portable.zip</span></td>
+                <td>269,633,696 B<br /><span style="color:var(--muted);font-size:11.5px">≈ 257.14 MB</span></td>
+                <td>PyInstaller 打包，内含 <span class="mono">assets/</span>（含 IS-Net FP16 与相框/音效）及 <span class="mono">imageio_ffmpeg</span></td>
+              </tr>
+              <tr>
+                <td><strong>官方分发渠道</strong></td>
+                <td>GitHub Releases + 夸克备用</td>
+                <td><span class="mono">ZhangLucky-hash/Lucky-photo-releases</span> · 夸克提取码：<strong>rSmt</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="coverage-grid" id="coverageGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-reveal" data-scroll-stage="reveal">
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <img src="assets/dev_avatar_lucky.jpg" alt="Lucky" />
+        <div>
+          <div>Lucky Photo v1.0.9.8.8 (Build 51)</div>
+          <div style="font-weight:400;color:var(--muted);font-size:11.5px">GitHub Releases 官方发布 · 单文件零依赖离线展示页 · 相对路径引用 <span class="mono">assets/</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span>夸克网盘备用：<strong style="color:var(--text)">提取码 rSmt</strong></span>
+        <button class="btn sm" data-copy="https://github.com/ZhangLucky-hash/Lucky-photo-releases/releases" data-msg="已复制 GitHub Releases 地址">GitHub Releases</button>
+        <button class="btn sm" data-copy="https://pan.quark.cn/s/3dfb60c6ad17?pwd=rSmt" data-msg="已复制夸克网盘备用链接">复制网盘链接</button>
+        <button class="btn sm tonal" data-open-dl>查看版本说明</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="fab-top" id="btnTop" title="回到顶部" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ================= Lightbox ================= -->
+<div class="overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <button class="lb-close" id="lbClose" aria-label="关闭灯箱">×</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lb-bar">
+      <button class="btn sm" id="lbPrev" title="上一张 (←)">← 上一张</button>
+      <span id="lbCap"></span>
+      <button class="btn sm" id="lbNext" title="下一张 (→)">下一张 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Download / Release Modal ================= -->
+<div class="overlay" id="dlOverlay" role="dialog" aria-modal="true" aria-label="下载与版本说明">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Lucky Photo v1.0.9.8.8 · 下载与版本说明</h3>
+      <button class="btn sm" id="dlClose">关闭</button>
+    </div>
+
+    <div class="dl-box">
+      <div class="row">
+        <h4>GitHub Releases 官方发布仓库</h4>
+        <button class="btn sm primary" data-copy="https://github.com/ZhangLucky-hash/Lucky-photo-releases/releases" data-msg="已复制 GitHub Releases 地址">复制链接</button>
+      </div>
+      <div class="mono" style="color:var(--muted)">https://github.com/ZhangLucky-hash/Lucky-photo-releases/releases</div>
+      <div style="font-size:12px;color:var(--muted)">包含 Android APK（<span class="mono">LuckyPhoto-v1.0.9.8.8.apk</span> · 325.00 MB）与 Windows 便携包（<span class="mono">LuckyPhoto-Windows-1.0.9.8.8-Portable.zip</span> · 257.14 MB）。</div>
+    </div>
+
+    <div class="dl-box">
+      <div class="row">
+        <h4>夸克网盘备用下载</h4>
+        <div style="display:flex;gap:6px">
+          <button class="btn sm" data-copy="rSmt" data-msg="已复制提取码：rSmt">复制提取码</button>
+          <button class="btn sm tonal" data-copy="https://pan.quark.cn/s/3dfb60c6ad17?pwd=rSmt" data-msg="已复制夸克备用链接">复制网盘链接</button>
+        </div>
+      </div>
+      <div class="mono" style="color:var(--muted)">https://pan.quark.cn/s/3dfb60c6ad17?pwd=rSmt（提取码：<strong style="color:var(--text)">rSmt</strong>）</div>
+    </div>
+
+    <div class="dl-box">
+      <div class="row">
+        <h4>Android APK SHA-256 完整性校验</h4>
+        <button class="btn sm" data-copy="fc7afc5e0323471c4756448e2a12696b943ec01538d8ce62da69bafe65e60ed6" data-msg="已复制 APK SHA-256">复制哈希</button>
+      </div>
+      <div class="mono" style="color:var(--tertiary)">fc7afc5e0323471c4756448e2a12696b943ec01538d8ce62da69bafe65e60ed6</div>
+    </div>
+
+    <div style="margin-top:16px">
+      <h4 style="margin:0 0 6px;font-size:14.5px">v1.0.9.8.8（Build 51 · 2026-12-22）核心更新摘要</h4>
+      <ul class="changelog-ul">
+        <li><strong>LocalSend v2.1 深度对齐与双端双向实测闭环（Android ↔ Windows）</strong>：单端口（默认 53317，冲突退避 53318..53330）支持 HTTP+HTTPS 自动探测与自签名 X.509 DER SHA-256 指纹校验；新增多候选网卡 HTTP 可达性晋升与自动回退、网关/ARP 优先多端口扫描、128KB/64KB 分块流式断点续传（最多 3 次重试）与落盘全量 SHA-256 校验。</li>
+        <li><strong>Android targetSdk = 37 局域网权限与保活修复</strong>：补齐 <code>ACCESS_LOCAL_NETWORK</code> 声明与动态授权自动重扫；互传启动即绑定 ForegroundService + WakeLock + WifiLock + MulticastLock 保活，排除移动数据/VPN 虚拟网卡误判，收图写入 Pictures/LuckyPhoto 实时刷新并新增「连拍快发(3张)」。</li>
+        <li><strong>颜色反转三档自检、LPR2 3D 树闭环与 Windows 自动更新器重构</strong>：重构多源清单回退、代理/直连 TLS 兼容、HTTP Range 断点续传、SHA-256 强校验与无锁原子替换重启；新增 Windows 端启动防重入保护。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== 1. Exact 24 Chapters Data (100% Source-Grounded) ==================== */
+  const CAT_LABELS = {
+    gallery: '图库与工作台',
+    edit: '修图与调色',
+    ai: 'AI 与胶片创意',
+    sync: '同步与互传',
+  };
+
+  const CHAPTERS = [
+    /* -------- Group 1: 图库与工作台 (01-05) -------- */
+    {
+      no: '01', cat: 'gallery',
+      title: 'Material Design 3 + 莫奈动态取色引擎',
+      summary: 'Windows 桌面端全面采用 M3 Tonal Surface 层级与莫奈动态色板，内置 6 套官方色盘并支持从当前打开图片自动提取主色。',
+      points: [
+        '<strong>6 套内置莫奈色预设</strong>：莫奈蓝 (#6C9BFF)、森语绿 (#5FBC8A)、琥珀金 (#E3A84B)、暮霞粉 (#E2839E)、星夜紫 (#A18CFF)、冰川青 (#56B7C8)。',
+        '<strong>图像自动取色</strong>：通过代理缓冲采样高饱和中间调像素，打开图片时可自动跟随切换主题色。',
+        '<strong>暗色 / 亮色自适应</strong>：实时渲染 QSS 全局样式表（圆角 16px 卡片、胶囊按钮、色阶轨道），偏好持久化保存。',
+      ],
+      scene: '在「我的」面板点击色卡或勾选「打开图片时自动跟随莫奈取色」，也可随时切换暗色自适应模式。',
+      code: ['core/monet_theme.py', 'ui/main_window.py'],
+      img: 'assets/app_icon.png', contain: true,
+      cap: '品牌图标（注：仓库内暂无独立 Qt 主题设置页截图，本页顶栏可实时体验全部 6 套真实莫奈色系）',
+      status: 'partial',
+    },
+    {
+      no: '02', cat: 'gallery',
+      title: '五栏主导航与画布优先双列竖轨布局',
+      summary: '对齐 Android 横屏/折叠屏自适应规范，采用「左侧导航轨 + 顶部操作栏 + 主画布最大化 + 右侧可折叠双列竖轨」。',
+      points: [
+        '<strong>左侧 5 栏导航（138px）</strong>：影像 / 合集 / 创作 / 互传 / 我的，底部快捷提供「快速选材 / 3D 树配方码 / 检查更新」。',
+        '<strong>右侧可折叠双列竖轨</strong>：内列 296px 可滚动参数面板 + 外列 62px 垂直模式轨（修图编辑栈 / 主体破框v2 / 反转快门 / 路人消除 / 胶卷足迹）。',
+        '<strong>全局键盘快捷键</strong>：<code>Ctrl+O</code> 打开图片、<code>Ctrl+B</code> 收起/展开参数栏、<code>Ctrl+0</code> 画布复位、<code>Ctrl+Z</code> / <code>Ctrl+Y</code> 智能撤销重做。',
+      ],
+      scene: '修图时按 Ctrl+B 收起右侧参数栏即可获得无遮挡纯画布检视视角。',
+      code: ['ui/main_window.py', 'WindowAdaptiveLayout'],
+      img: 'assets/screenshots/ch02_studio_layout.png', contain: false,
+      cap: 'Windows Qt 实机截图 · 五栏主导航、高占比画布与右侧双列 36 工具竖轨（v1.0.9.8.8）',
+      status: 'real',
+    },
+    {
+      no: '03', cat: 'gallery',
+      title: '异步媒体图库、类型角标与磁盘缩略图缓存',
+      summary: '后台线程非阻塞扫描本地授权目录，自动识别实况/RAW/视频/GIF/截图等媒体格式并叠加统一角标。',
+      points: [
+        '<strong>7 项顶部筛选芯片</strong>：全部 / 收藏 / 视频 / 实况 Live / RAW / DNG / 截图 / GIF 动图，支持按文件名与相册实时检索及按时间标注。',
+        '<strong>异步扫描 + 磁盘缓存</strong>：<code>GalleryScanWorker</code> 与 <code>ThumbBatchWorker</code> 解耦 UI 渲染，配合 <code>ThumbnailCache</code> 加快二次浏览。',
+        '<strong>右侧 EXIF / GPS 卡片</strong>：选中展示焦段/光圈/快门/ISO/GPS 与一键进入修图、破框、反转、消除入口；双击直接打开修图。',
+      ],
+      scene: '通过「导入目录」挂载本地照片盘，或点击「快速选材」呼出统一 InAppMediaPickerDialog 跨工坊挑图。',
+      code: ['core/media_store.py', 'ui/dialogs.py'],
+      img: 'assets/screenshots/ch03_gallery_grid.png', contain: false,
+      cap: 'Windows Qt 实机截图 · 异步图库加载真实例图、LIVE 角标与 OPPO Find X7 Ultra EXIF 摘要',
+      status: 'real',
+    },
+    {
+      no: '04', cat: 'gallery',
+      title: '智能合集与快速收藏管理',
+      summary: '自动按媒体属性归类生成 6 大智能合集卡片，实时统计数量并支持一键跳转对应筛选视图。',
+      points: [
+        '<strong>6 大智能合集</strong>：我的收藏、实况照片 Live（含 Motion Photo XMP）、RAW / DNG 原片、视频影片、屏幕截图、GIF 动图。',
+        '<strong>实时计数与跳转</strong>：切入「合集」页自动刷新计数，点击「打开此合集」直达对应筛选结果。',
+        '<strong>收藏双向同步基础</strong>：支持单张切换收藏，并与本地 JSON 清单及云端同步模块互通。',
+      ],
+      scene: '快速从海量素材中筛选未压缩 RAW/DNG 原片或实况照片，集中导入创意工坊处理。',
+      code: ['ui/main_window.py', 'core/media_store.py'],
+      img: 'assets/screenshots/ch04_collections.png', contain: false,
+      cap: 'Windows Qt 实机截图 · 6 大智能合集卡片与实时数量统计（我的收藏 3 / 实况照片 1）',
+      status: 'real',
+    },
+    {
+      no: '05', cat: 'gallery',
+      title: '交互式画布引擎与 Proxy 高速预览管线',
+      summary: '基于 QGraphicsView 打造的 widescreen 工作台画布，集成透明棋盘格、代理缓冲与 60fps 节流合帧机制。',
+      points: [
+        '<strong>无级缩放与平移</strong>：鼠标滚轮以指针为中心缩放（<code>0.08× – 12.0×</code>），按 <code>Ctrl+0</code> 一键复位适应视口。',
+        '<strong>Proxy 1080 + 60fps 合帧</strong>：编辑期使用 <code>max_long_edge=1080</code> 代理图配合 <code>16ms</code> 单次定时器防抖；导出时自动全分辨率回放管线。',
+        '<strong>多模态交互状态</strong>：统一承载普通拖拽、Snapseed 手势调参、白平衡吸管、线性/径向蒙版手柄拖拽及笔刷涂抹。',
+      ],
+      scene: '在大像素原图上进行连续滑块、色轮或蒙版操作时保持流畅响应，最终导出仍保证像素级无损分辨率。',
+      code: ['ui/canvas_view.py', 'core/proxy_pipeline.py'],
+      img: 'assets/sample_cat_orig.jpg', contain: false,
+      cap: '工作台测试原图样本（注：暂缺包含 Qt 缩放棋盘格与手柄叠加层的实机画布截图）',
+      status: 'partial',
+    },
+
+    /* -------- Group 2: 修图与调色 (06-12) -------- */
+    {
+      no: '06', cat: 'edit',
+      title: '36 项仿 Snapseed 全量修图工具矩阵（9×4）',
+      summary: '与 Android :photo-editor-plugin 一一对齐的 36 工具网格面板，支持关键词检索、分类过滤与画布手势调参。',
+      points: [
+        '<strong>三大分类精确分布</strong>：优化（REFINE）11 项、修正（FIX）9 项、样式（STYLE）16 项，含亮黄色「新」徽章（蒙版、美颜、展开、降噪）。',
+        '<strong>Snapseed 风格画布手势</strong>：进入任意工具后，画布<strong>上下拖动（每 42px）切换子参数</strong>，<strong>左右拖动实时调整数值</strong>。',
+        '<strong>实时搜索与对比</strong>：内置「搜索 36 个修图工具...」输入框与顶部「对比原图」开关。',
+      ],
+      scene: '在页面下方「36 项仿 Snapseed 修图工具完整索引」模块可直接按分类与关键词查阅全部 36 项工具及参数。',
+      code: ['core/pro_tools_36.py', 'ui/tools_36_panel.py'],
+      img: 'assets/pair1_steps_grid.jpg', contain: false,
+      cap: '真实多步修图对比网格：调整图片 → 突出细节 → 镜头模糊(双层光学散景) → 晕影 vs Snapseed 真实成片',
+      status: 'real',
+    },
+    {
+      no: '07', cat: 'edit',
+      title: '非破坏性编辑栈、命名快照与虚拟副本',
+      summary: '所有调整均为可逆节点记录，支持任意回改重算、跨会话持久命名快照与多方案虚拟副本 A/B 对比。',
+      points: [
+        '<strong>步骤级非破坏性管理</strong>：编辑栈支持勾选启用/禁用、重编辑历史参数、上移/下移调整顺序、删除与清空。',
+        '<strong>命名快照（跨会话持久）</strong>：按当前图片路径自动保存/加载历史会话，可将某时刻状态存为具名快照随时恢复。',
+        '<strong>虚拟副本对比</strong>：一键「+副本」复制独立调色分支，在主副本与不同调色思路间秒级切换对比。',
+      ],
+      scene: '先做一版「暖调胶片」存为快照，再建虚拟副本尝试「黑白电影」，无需生成多份冗余原图文件。',
+      code: ['core/edit_stack.py', 'core/pro_tools_36.py'],
+      img: 'assets/stack_replay_compare.png', contain: false,
+      cap: '中间节点修改后的增量回放与全量重算像素差验证（MAX PIXEL DIFF: 0，比特级一致）',
+      status: 'real',
+    },
+    {
+      no: '08', cat: 'edit',
+      title: 'LRC 级多图层蒙版栈与布尔运算',
+      summary: '基于归一化 [0..1] 坐标系统的多图层蒙版栈，确保代理预览与全分辨率导出像素级完全一致。',
+      points: [
+        '<strong>5 类蒙版图层</strong>：主体（懒加载 IS-Net FP16）、天空、线性渐变、径向渐变、画笔（分辨率无关矢量笔迹）。',
+        '<strong>3 种布尔运算</strong>：相加（+）、相减（−）、相交（∩），每层支持反相、羽化、不透明度与 5 色叠加预览（红/蓝/绿/琥珀/紫）。',
+        '<strong>画布直拖手柄</strong>：线性蒙版支持拖拽 p0 / 中点 / p1 与垂直引导线；径向蒙版支持拖中心、rx/ry 轴及旋转手柄。',
+      ],
+      scene: '创建「+主体」并叠加「+径向」执行相减运算，精准针对背景或人物边缘执行局部提亮与压暗。',
+      code: ['core/mask_engine.py', 'ui/lrc_widgets.py'],
+      img: 'assets/oob_cat_alpha.png', contain: true,
+      cap: 'IS-Net FP16 生成的主体 Alpha 蒙版示例（注：暂缺包含 Qt 手柄叠加的多图层蒙版 UI 截图）',
+      status: 'partial',
+    },
+    {
+      no: '09', cat: 'edit',
+      title: '单调样条曲线与三路调色色轮',
+      summary: '内置专业级 Fritsch-Carlson 单调三次 Hermite 样条曲线编辑器与阴影/中间调/高光三路 HSV 调色色轮。',
+      points: [
+        '<strong>RGB / 红 / 绿 / 蓝 四通道曲线</strong>：256 级单调防过冲 LUT；画布<strong>左键点击加点/拖拽</strong>，<strong>右键或双击删点</strong>，支持单通道/全通道重置。',
+        '<strong>三路调色色轮</strong>：独立的阴影（Shadow）、中间调（Midtone）、高光（Highlight）HSV 圆形色轮，双击快速归零，配合「影调平衡」与「区域混合」。',
+      ],
+      scene: '在曲线面板轻微拉升黑点打造胶片褪色感，配合三路色轮实现「阴影冷青、高光暖金」电影双色调。',
+      code: ['ui/lrc_widgets.py', 'core/pro_tools_36.py'],
+      img: 'assets/pair2_steps_grid.jpg', contain: false,
+      cap: '真实调色管线对比：调整图片 → 白平衡 → 突出细节 → 镜头模糊（SSIM=0.9462）',
+      status: 'real',
+    },
+    {
+      no: '10', cat: 'edit',
+      title: '专业白平衡吸管与 8 色系 HSL 混色器',
+      summary: '覆盖常用光源色温预设、画布 5×5 灰点取样校准以及红至洋红 8 色系独立 HSL 微调。',
+      points: [
+        '<strong>8 档白平衡预设</strong>：自定义 / 日光 5500K / 阴天 6500K / 阴影 7500K / 钨丝灯 3200K / 荧光灯 4000K / 闪光灯 5800K / 自动白平衡。',
+        '<strong>画布吸管取样</strong>：启用吸管后点击画面中性灰区域，读取 5×5 像素均值反算色温与着色偏移并自动归零预设冲突。',
+        '<strong>8 色系 HSL 混色器</strong>：红 / 橙 / 黄 / 绿 / 青 / 蓝 / 紫 / 洋红独立调整色相、饱和度、明度。',
+      ],
+      scene: '室内混合光拍摄偏黄时，直接用吸管点击白墙即可一键校偏；再单独压低橙黄明度提升肤色通透感。',
+      code: ['core/pro_tools_36.py', 'ui/tools_36_panel.py'],
+      img: 'assets/demo_pro_edit_step3.jpg', contain: false,
+      cap: '专业修图中间态实测输出（胶片 LUT 与暖冷色温调校）',
+      status: 'real',
+    },
+    {
+      no: '11', cat: 'edit',
+      title: '光学散景、去雾、降噪、紫边抑制与自动拉直',
+      summary: '集合多项计算摄影级画面修正算法，兼顾光学氛围塑造与画质瑕疵修复。',
+      points: [
+        '<strong>镜头模糊（双层光学散景）</strong>：支持智能识别主体 / 椭圆 / 线性 / 全图四种蒙版，含过渡羽化与高光散景增强。',
+        '<strong>去雾 &amp; 降噪 &amp; 边缘锐化</strong>：去雾附带对比补偿；降噪分离亮度/色彩并支持细节保留；突出细节含锐化半径与边缘蒙版。',
+        '<strong>色差紫边抑制 &amp; 自动拉直</strong>：色差工具可切换「创意色散 / 消除紫/绿边」；视角工具提供边缘直线检测「一键自动拉直」并开启参考线。',
+      ],
+      scene: '逆光建筑拍出倾斜与紫边时，使用视角自动拉直 + 色差去紫边 + 去雾组合快速挽救成片。',
+      code: ['core/pro_tools_36.py', 'ui/tools_36_panel.py'],
+      img: 'assets/pair1_vs_snapseed.jpg', contain: false,
+      cap: '插件光学散景与 Snapseed 真实成片 4 倍像素差异热力图对比（PSNR=23.8dB，SSIM=0.9425）',
+      status: 'real',
+    },
+    {
+      no: '12', cat: 'edit',
+      title: '批量配方同步与 EXIF 暗房水印框',
+      summary: '支持将当前非破坏性编辑栈节点批量套用至同组照片，并保留 EXIF 信息输出画廊/胶片水印成片。',
+      points: [
+        '<strong>批量同步导出（最多 36 张）</strong>：通过 <code>InAppMediaPickerDialog</code> 多选照片，自动应用当前编辑节点并写入 <code>_lucky.jpg</code>。',
+        '<strong>5 种相框 &amp; 4 种文字样式</strong>：极简留白 / 暗黑胶片 / 拍立得 / 复古细线 / 画廊双边；文字支持极简印记 / 电影字幕 / 胶片日期 / 边框徽章。',
+        '<strong>导出后自动自检</strong>：写入后立即调用 <code>verify_exported_media</code> 校验输出尺寸与文件字节数。',
+      ],
+      scene: '外出扫街回来先精修一张基准图，再批量同步套用同一胶片色调与 EXIF 参数白边水印。',
+      code: ['core/edit_stack.py', 'ui/main_window.py'],
+      img: 'assets/watermark_after.jpg', contain: false,
+      cap: 'EXIF 自动识别参数画廊白边水印成片输出效果',
+      status: 'real',
+    },
+
+    /* -------- Group 3: AI 与胶片创意 (13-19) -------- */
+    {
+      no: '13', cat: 'ai',
+      title: '主体破框 v2（离线 IS-Net FP16 分割）',
+      summary: '完全离线运行的 ONNX 主体分割与严格 1:1 裁背景破框引擎，主体绝不相对背景放大，边界自然出框。',
+      points: [
+        '<strong>按需懒加载机制</strong>：启动时仅检测模型存在性，首次请求才加载 <code>isnet-general-use-fp16.onnx</code>（86.46 MB），杜绝拖慢冷启动。',
+        '<strong>7 种画布比例 + 分辨率上限</strong>：原图 / 1:1 / 4:5 / 9:16 / 16:9 / 65:24 / 2.63:1，输出上限可选 1080 / 2048 / 4096。',
+        '<strong>精细背景框控制</strong>：支持透明 / 深黑 / 纯白底，四边独立裁切（上 0–40%、下/左/右 0–35%）、圆角、白框宽度、框内压暗、阈值与边缘羽化。',
+      ],
+      scene: '拍摄宠物、人物或建筑局部时，压暗/裁去上方或四周背景，让主体头部或轮廓自然跃出画框。',
+      code: ['core/isnet_engine.py', 'core/oob_compositor.py'],
+      img: 'assets/oob_cinema_65_24.png', contain: false,
+      cap: '65:24 主体破框真实输出效果（严格 1:1 裁背景，猫耳自然溢出边框）',
+      status: 'real',
+    },
+    {
+      no: '14', cat: 'ai',
+      title: 'AI 涂抹识别、脏矩形增量撤销与持久化记忆',
+      summary: '针对复杂毛发与漏抠区域的局部 AI 精修闭环，兼顾极低内存占用与跨重启断点续编。',
+      points: [
+        '<strong>4 种笔刷模式</strong>：拖动（VIEW）、保留+（ADD）、擦除−（ERASE）、AI 涂抹（AI_SMEAR：截取 ROI 外扩 20% 进行局部 ONNX 推理融合）。',
+        '<strong>MaskUndoStack 脏矩形增量栈</strong>：仅记录笔刷包围盒的修改前后字节差异（上限 40 步 / 24 MB），大图撤销不爆内存。',
+        '<strong>OobHistoryStore 持久化记忆</strong>：按原图指纹 gzip 压缩落盘（LRU 上限 20 张 / 128 MB），支持透明底 PNG 与独立 1:1 Alpha 蒙版双导出。',
+      ],
+      scene: '自动分割漏掉一小撮胡须或尾巴尖时，切换到「AI 涂抹」轻涂区域，松手即局部补全且可原子撤销。',
+      code: ['core/oob_history.py', 'core/isnet_engine.py'],
+      img: 'assets/oob_cat_cutout.png', contain: true,
+      cap: 'IS-Net FP16 透明底精抠输出示例（毛发边缘细腻保留）',
+      extra: [
+        { src: 'assets/oob_cat_alpha.png', label: '查看独立 Alpha 蒙版', cap: '独立 1:1 灰度 Alpha 蒙版 PNG 导出效果' },
+      ],
+      status: 'real',
+    },
+    {
+      no: '15', cat: 'ai',
+      title: '颜色反转快门（三档独立模式与机械音效）',
+      summary: '1:1 移植 Android XpanExporter 与 ShutterSoundEngine，用真实负片反转脉冲与自研机械音效重现胶片按下快门的瞬间。',
+      points: [
+        '<strong>三档隔离模式</strong>：<code>CINE_65_24</code>（65:24 宽幅电影框）、<code>ULTRA_WIDE_FRAME</code>（基于 3168×1440 透明镂空 <code>xiangkuang_frame.png</code>，外框刻度全程静止不反转）、<code>FULL_FRAME</code>（全画幅）。',
+        '<strong>精准参数控制</strong>：视口缩放 100%–400%、水平/垂直平移、反转强度 0%–100%、显影时长 0.8s–2.0s。',
+        '<strong>音效与多格式自检导出</strong>：触发 55ms 快门微黑脉冲与 44100Hz / 105ms 合成两段式机械快门 WAV，支持导出 MP4 / GIF / JPEG（Android 同步支持 Live 图）。',
+      ],
+      scene: '导入夜景雪地或街拍照片，调整取景视口后点击「触发机械快门反转显影」录制高仪式感动态成片。',
+      code: ['core/inversion_engine.py', 'core/sound_fx.py'],
+      img: 'assets/ultra_wide_after.jpg', contain: false,
+      cap: 'ULTRA_WIDE_FRAME 超宽幅取景相框局部反转输出（外框与焦段标尺静止不反转）',
+      extra: [
+        { src: 'assets/demo_inv_65_24_step2.jpg', label: '快门脉冲帧', cap: '65:24 宽幅快门触发瞬间（STEP 2/4 · Shutter Pulse）' },
+        { src: 'assets/demo_inv_65_24_step3.jpg', label: '显影过渡帧', cap: '65:24 负片显影回正过渡（STEP 3/4 · Local Invert）' },
+      ],
+      status: 'real',
+    },
+    {
+      no: '16', cat: 'ai',
+      title: '离线路人 / 杂物消除（TELEA / NS + 放大镜）',
+      summary: '纯本地 OpenCV 扩散修复引擎，无需上传云端，搭配光标跟随放大镜实现精确边缘擦除。',
+      points: [
+        '<strong>双修复算法</strong>：提供 <code>TELEA</code> 与 <code>NS</code> 两种扩散模式，另备「二次精细打磨」（半径 3px）收尾选项。',
+        '<strong>实时放大镜预览</strong>：左侧 230×150 像素放大镜窗格在涂抹时实时跟随光标，精准锁定路人或电线边缘。',
+        '<strong>完整撤销/重做/重置</strong>：笔刷半径 6–96px 可调，红膜高亮显示待擦区域，支持 <code>Ctrl+Z/Y</code> 回溯与重置原图。',
+      ],
+      scene: '旅行照片背景出现杂物或小范围干扰物时，本地涂抹数秒即可完成无痕清理。',
+      code: ['core/inpaint_engine.py', 'ui/main_window.py'],
+      img: 'assets/eraser_after.jpg', contain: false,
+      cap: '离线修复引擎输出示例（纯净背景保持）',
+      status: 'real',
+    },
+    {
+      no: '17', cat: 'ai',
+      title: 'Live 图全链路、3/4 格胶片连拍条与图片快闪',
+      summary: '串联实况照片/视频抽帧、经典胶片连拍排版以及带宽幅黑边相框的节奏图片快闪制作。',
+      points: [
+        '<strong>动静分离抽帧</strong>：从 Live 图（JPG/HEIC）或视频（MP4/MOV）自动抽取代表帧（默认最多 4 帧）保存至指定目录。',
+        '<strong>3/4 格胶片连拍条</strong>：选取 2–4 张连拍素材自动生成带齿孔与胶片边界的竖向/横向连拍条 JPG。',
+        '<strong>图片快闪导出</strong>：最多选取 12 张照片叠加 <code>wide_flash_frame.png</code> 宽幅边框并联动快门音效导出 MP4 / GIF。',
+      ],
+      scene: '将雪夜抓拍的实况照片抽帧做成 4 格胶片连拍条，或将一组街拍快速合成为快闪短片。',
+      code: ['core/inversion_engine.py', 'assets/wide_flash_frame.png'],
+      img: 'assets/filmstrip_4cut.png', contain: true,
+      cap: 'Live 图全链路工坊导出的 4 格胶片连拍条（含帧序号与时间戳标注）',
+      status: 'real',
+    },
+    {
+      no: '18', cat: 'ai',
+      title: '虚拟胶卷盒与接触印相长图',
+      summary: '还原暗房 35mm 接触印相表仪式感，支持 12/24/36 张装填、片基风格切换与过片音效。',
+      points: [
+        '<strong>三档胶卷容量</strong>：支持装填 12 / 24 / 36 张照片（每行 4 列自动计算排布）。',
+        '<strong>双片基风格</strong>：暗黑负片基（琥珀金编号）与明亮反转片基，两侧自动绘制 35mm 齿孔与 <code>01A / 02A...</code> 帧号。',
+        '<strong>交互音效资源</strong>：随包内置 <code>assets/film_advance.wav</code> 模拟机械过片声音。',
+      ],
+      scene: '一次外拍活动结束后，将精选 24 张照片一键汇总为暗房接触印相海报用于归档或社交展示。',
+      code: ['core/film_and_footprint.py', 'assets/film_advance.wav'],
+      img: 'assets/contact_sheet_negative.png', contain: true,
+      cap: '虚拟胶卷盒导出的 24 张装填经典负片接触印相长图（35mm 齿孔与 EXIF 标注）',
+      status: 'real',
+    },
+    {
+      no: '19', cat: 'ai',
+      title: '个人照片墙 / 地理足迹拼贴看板',
+      summary: '读取本地照片时间与 GPS/EXIF 信息自动聚类，输出 1600×1000 高清海报级拼贴看板。',
+      points: [
+        '<strong>双风格模板</strong>：暗房软木板（<code>CORK</code>，带微倾拍立得卡片与红色图钉）与莫奈网格（<code>MONET</code>，清爽通透浅蓝灰排版）。',
+        '<strong>自动聚类标签</strong>：底部展示拍摄日期、焦段与经纬度摘要，无云端依赖纯本地渲染。',
+      ],
+      scene: '整理周末旅行或年度摄影精选时，一键拼贴成足迹纪念板导出收藏。',
+      code: ['core/film_and_footprint.py', 'ui/main_window.py'],
+      img: 'assets/pinboard_monet.png', contain: false,
+      cap: '莫奈网格足迹看板输出示例（100% 离线 EXIF / GPS 聚类排版）',
+      extra: [
+        { src: 'assets/pinboard_cork.png', label: '查看暗房软木板风格', cap: '暗房软木板（CORK）风格足迹图钉看板输出示例' },
+      ],
+      status: 'real',
+    },
+
+    /* -------- Group 4: 同步与互传 (20-24) -------- */
+    {
+      no: '20', cat: 'sync',
+      title: 'LPR2 3D 立体树融合二维码与无损配方编解码',
+      summary: '将修图参数无损压缩为可扫码分享的 3D 体素树艺术二维码，实现「拍同款」离线接力。',
+      points: [
+        '<strong>无损二进制协议</strong>：1:1 移植 <code>RecipeCompactCodec</code>（<code>[0xA0 | paletteCode]</code> + 6 字节莫奈种子 + CRC-16/CCITT + RFC 1951 raw Deflate + Base45）。',
+        '<strong>6 套莫奈色 + 底图取色</strong>：樱花粉雾 / 夏日青绿 / 银杏金黄 / 莫奈彩虹 / 睡莲蓝紫 / 日出暖橙，以及从照片提取的 Photo-Blend 与 Photo-Exact。',
+        '<strong>交互式 3D 预览</strong>：7 簇树冠与 8×8 定位块保护，支持鼠标 <strong>360° 拖拽旋转</strong>、回正 3D（42°/32°）、自动慢转与一键切换 <strong>90° 俯视识码</strong>。',
+      ],
+      scene: '在修图完成后打开「3D 树配方码」导出卡片发给朋友，对方扫码即可 100% 无损还原全部参数。',
+      code: ['core/lpr2_qr.py', 'ui/dialogs.py'],
+      video: 'assets/videos/demo_3d_tree_qt.mp4',
+      poster: 'assets/videos/demo_3d_tree_qt_poster.jpg',
+      img: 'assets/recipe_card_dark.png', contain: true,
+      cap: 'Windows Qt 实机录屏 · 3D 树（Lpr2RecipeDialog）360° 轨道旋转 → 莫奈切换 → 90° 俯视识码（10.53s）',
+      extra: [
+        { src: 'assets/recipe_card_dark.png', label: '查看配方接力卡', cap: 'LPR2 暗房配方接力卡（含 CRC32 校验标识与可扫描二维码）' },
+        { src: 'assets/recipe_roundtrip_compare.png', label: '查看无损回环校验', cap: 'LPR2 编码 → 解码 → 重渲染回环校验（|A-B| 全黑零像素误差，篡改码安全拦截）' },
+      ],
+      status: 'real',
+    },
+    {
+      no: '21', cat: 'sync',
+      title: 'LocalSend v2.1 双端极速互传（双向闭环实测）',
+      summary: '1:1 对齐 LocalSend Protocol v2.1，在 v1.0.9.8.8 中完成 Android ↔ Windows 双向实测闭环，原图无损且完整保留 EXIF。',
+      points: [
+        '<strong>自动发现与多协议端口</strong>：UDP 多播 <code>224.0.0.167:53317</code> + HTTP <code>/register</code> 双向注册 + ARP/网关优先扫描；默认 53317（冲突退避 <code>53318..53330</code>），支持 HTTP/HTTPS 与自签名 X.509 DER SHA-256 指纹校验。',
+        '<strong>零爆栈流式传输</strong>：过滤 VMware/WSL/Hyper-V/Clash/TUN 等虚拟网卡；<code>128KB/64KB</code> 分块流式收发、单文件最多 3 次重试、边收边算 SHA-256 秒传去重。',
+        '<strong>系统级保活与防火墙</strong>：Android 端补齐 targetSdk 37 <code>ACCESS_LOCAL_NETWORK</code> + 前台保活 + 「连拍快发(3张)」；Windows 端内置「一键放行 53317 防火墙」UAC 引导。',
+      ],
+      scene: '手机与电脑连入同一 Wi-Fi 后进入「互传」标签页，点击设备配对即可原图无损秒传并自动刷新图库。',
+      code: ['core/transfer_engine.py', 'ui/transfer_panel.py'],
+      img: 'assets/screenshots/ch21_localsend_transfer.png', contain: false,
+      cap: 'Windows Qt 实机截图 · LocalSend v2.1 互传工作台（端口 53317 就绪，实时发现同网段设备并输出日志）',
+      status: 'real',
+    },
+    {
+      no: '22', cat: 'sync',
+      title: '第二轨无网兜底与快连安全边界',
+      summary: '针对校园网 AP 隔离、无路由器或跨网段场景，提供 3 层兜底与严格会话授权边界。',
+      points: [
+        '<strong>会话级安全授权</strong>：每次进入生成 4 位设备码 <code>LP-XXXX</code>，接收端强制弹窗人工确认后才签发传输；退出标签页即释放端口，空闲 10 分钟自动清理。',
+        '<strong>第二轨三层兜底</strong>：8 秒未发现同网段设备自动提示「开启 Windows 移动热点」「出示/粘贴 <code>LPX1:</code> 快连二维码」「系统分享 / 打开目录」。',
+        '<strong>全阶段实时诊断日志</strong>：界面底部内置实时日志列表，逐行追踪「发现 → 握手 → 流式进度 → SHA-256 校验 → 完成」，杜绝静默失败。',
+      ],
+      scene: '在教室或咖啡馆 Wi-Fi 隔离无法自动发现设备时，开启移动热点或直接输入 IP / 粘贴 LPX1 码即可建立直连。',
+      code: ['ui/transfer_panel.py', 'core/transfer_engine.py'],
+      img: 'assets/screenshots/ch22_track2_qr_fallback.png', contain: false,
+      cap: 'Windows Qt 实机截图 · 第二轨兜底扫码快连二维码弹窗（LPX1 文本码 + 设备配对码直连）',
+      status: 'real',
+    },
+    {
+      no: '23', cat: 'sync',
+      title: 'Google Drive 同步、SHA-256 去重与跨端等价映射',
+      summary: '通过本地镜像目录对接云盘工作流，提供 SHA-256 重复文件体检、收藏夹双向同步与双端差异透明表。',
+      points: [
+        '<strong>镜像目录 + SHA-256 去重扫描</strong>：统计扫描总数、唯一哈希数与重复文件列表，防止多设备反复备份占满空间。',
+        '<strong>收藏夹 JSON 双向合并</strong>：同步合并桌面端与外部清单中的收藏项并即时刷新合集计数。',
+        '<strong>5 项跨端等价映射说明</strong>：在弹窗内明确对照 Android 与 Windows 在 Shizuku、ONNX Runtime、AGSL、反转相框与 Drive API 上的实现差异。',
+      ],
+      scene: '在「我的 → Google Drive 同步 / 去重 / 差异说明」中绑定本地云盘同步盘，定期一键去重体检。',
+      code: ['core/sync_manager.py', 'ui/dialogs.py'],
+      img: 'assets/screenshots/ch23_drive_sync_dialog.png', contain: false,
+      cap: 'Windows Qt 实机截图 · Google Drive 同步、SHA-256 去重与跨端等价映射对话框',
+      status: 'real',
+    },
+    {
+      no: '24', cat: 'sync',
+      title: '自研断点续传自动更新器、历史日志与版本校验',
+      summary: 'v1.0.9.8.8 彻底重构的 Windows 便携包更新器，保障弱网、代理或 GitHub 波动环境下安全升级。',
+      points: [
+        '<strong>4 源清单自动回退</strong>：依次探测 <code>raw.githubusercontent.com</code> → GitHub Contents API → <code>releases/latest/download/update.json</code> → Releases API。',
+        '<strong>代理 / 直连 TLS 兼容 + Range 断点续传</strong>：调用系统根证书库并自动在系统代理/直连间切换；<code>256KB</code> 分块支持 HTTP <code>206</code> 续传（最多 4 次重试）。',
+        '<strong>强校验与无锁原子替换</strong>：下载后严格核对字节数与 SHA-256（损坏即删），退出老进程释放 DLL 锁后自动替换并重启新便携包；内置全部历史版本日志浏览器。',
+      ],
+      scene: '点击左侧导航底部「检查更新」即可拉取最新 v1.0.9.8.8 发布清单，或通过夸克网盘备用链接（提取码 rSmt）获取离线包。',
+      code: ['core/updater.py', 'core/version.py', 'assets/changelog.json'],
+      img: 'assets/screenshots/ch24_updater_dialog.png', contain: false,
+      cap: 'Windows Qt 实机截图 · 自动更新器实测命中 GitHub Raw 清单（HTTP 200 · 691ms · SHA-256 校验就绪）',
+      status: 'real',
+    },
+  ];
+
+  /* ==================== 2. Exact 36 Tools Data (from core/pro_tools_36.py) ==================== */
+  const TOOLS_36 = [
+    ['MASK','蒙版','REFINE','◫',true,'曝光 · 白场 · 黑场 · 对比度 · 高光 · 阴影 · 色温 · 饱和度 · 清晰度 · 蒙版叠加预览'],
+    ['TUNE_IMAGE','调整图片','REFINE','≡',false,'曝光/亮度 · 对比度 · 高光 · 阴影 · 白场 · 黑场 · 自然饱和度 · 饱和度 · 氛围 · 暖色调'],
+    ['DETAILS','突出细节','REFINE','△',false,'结构 · 锐化 · 锐化半径(×0.1) · 边缘蒙版'],
+    ['DEHAZE','去雾','REFINE','◬',false,'去雾强度 · 对比补偿'],
+    ['TONAL_CONTRAST','色调对比度','REFINE','◐',false,'高光色调 · 中间调 · 低光色调 · 保护高光 · 保护阴影'],
+    ['CURVES','曲线','REFINE','∿',false,'通道(RGB/红/绿/蓝) · 暗部 · 中调 · 亮部 · 自由样条控点'],
+    ['WHITE_BALANCE','白平衡','REFINE','☀',false,'8档色温预设 · 色温 · 着色 · 自动校正 · 画布吸管'],
+    ['COLOR_MIXER','颜色','REFINE','◈',false,'色系(8档红至洋红) · 色相 · 饱和度 · 明度'],
+    ['COLOR_GRADE','调色','REFINE','◔',false,'阴影/中调/高光三路色轮 · 影调平衡 · 区域混合'],
+    ['LENS_BLUR','镜头模糊','REFINE','◎',false,'模糊强度 · 过渡羽化 · 高光散景 · 大小 · 4种蒙版模式 · 中心X/Y'],
+    ['VIGNETTE','晕影','REFINE','◉',false,'外部亮度 · 内部亮度 · 中心 X · 中心 Y'],
+    ['SELECTIVE','局部','FIX','⊕',false,'局部亮度 · 局部对比 · 局部饱和 · 局部结构 · 影响半径 · 中心 X/Y'],
+    ['BRUSH','画笔','FIX','✎',false,'加光/减光/曝光/色温/饱和度 · 强度 · 笔刷大小'],
+    ['HEALING','修复','FIX','✚',false,'修复笔大小 · 融合强度'],
+    ['PORTRAIT','美颜','FIX','☺',true,'面部提亮 · 磨皮柔肤 · 眼部清晰'],
+    ['CROP','剪裁','FIX','⌌',false,'比例(自由/1:1/3:2/4:3/16:9/65:24) · 拉直角度 · 旋转 · 水平翻转'],
+    ['PERSPECTIVE','视角','FIX','⏢',false,'垂直倾斜 · 水平倾斜 · 微调旋转 · 缩放补偿 · 引导网格线 · 自动拉直'],
+    ['EXPAND','展开','FIX','⤢',true,'扩展比例 · 填充方式(智能边缘/镜像扩展/纯白/纯黑)'],
+    ['DENOISE','降噪','FIX','◌',true,'亮度降噪 · 色彩降噪 · 细节保留'],
+    ['HEAD_POSE','头部姿势','FIX','⚇',false,'水平转向 · 垂直俯仰 · 瞳孔微调 · 微笑幅度'],
+    ['GRAINY_FILM','粗粒胶片','STYLE','░',false,'胶片档位(F1–F6) · 颗粒质感 · 样式强度'],
+    ['BLOOM','泛光','STYLE','✧',false,'泛光强度 · 光雾范围 · 高光阈值'],
+    ['HALATION','光晕','STYLE','✹',false,'光晕强度 · 扩散范围 · 暖色调 · 高光阈值'],
+    ['CHROMATIC_ABERRATION','色差','STYLE','◒',false,'创意色散 / 消除紫/绿边 · 强度 · 边缘衰减 · 色散轴'],
+    ['MOTION_BLUR','运动模糊','STYLE','≋',false,'拖影强度 · 运动角度 · 过渡羽化 · 4种蒙版模式'],
+    ['GLAMOUR_GLOW','魅力光晕','STYLE','✦',false,'柔光 · 饱和度 · 暖度'],
+    ['VINTAGE','复古','STYLE','❀',false,'复古预设(V1–V5) · 亮度 · 饱和度 · 风格强度 · 暗角'],
+    ['BLACK_AND_WHITE','黑白','STYLE','◧',false,'滤色镜(中性/红/橙/黄/绿) · 亮度 · 对比度 · 颗粒'],
+    ['HDR_SCAPE','HDR 景观','STYLE','⛰',false,'档位(自然/人物/精细/强烈) · 滤镜强度 · 亮度 · 饱和度'],
+    ['DOUBLE_EXPOSURE','双重曝光','STYLE','❐',false,'混合模式(默认/变亮/变暗/叠加/正片叠底) · 不透明度'],
+    ['FRAMES','相框','STYLE','▢',false,'相框样式(极简留白/暗黑胶片/拍立得/复古细线/画廊双边) · 边框宽度'],
+    ['TEXT','文字','STYLE','T',false,'排版样式(4款) · 颜色(5款) · 不透明度 · 字号 · 垂直位置'],
+    ['RETROLUX','怀旧','STYLE','◪',false,'暖调怀旧 · 刮痕质感 · 漏光强度 · 对比度'],
+    ['DRAMA','戏剧效果','STYLE','◑',false,'风格(暗调1/冷峻2/浓郁3/明暗4) · 滤镜强度 · 饱和度'],
+    ['NOIR','黑白电影','STYLE','▨',false,'亮度 · 柔化 · 颗粒 · 滤镜强度'],
+    ['GRUNGE','斑驳','STYLE','▦',false,'纹理样式(1–8) · 纹理强度 · 对比度 · 亮度 · 饱和度'],
+  ];
+
+  /* ==================== 3. Theme & Monet Switcher ==================== */
+  const rootEl = document.documentElement;
+  const themeBtn = document.getElementById('btnTheme');
+  const themeIcon = document.getElementById('themeIcon');
+  const monetDots = document.querySelectorAll('.monet-dot');
+
+  function setTheme(theme) {
+    rootEl.setAttribute('data-theme', theme);
+    themeIcon.innerHTML = theme === 'dark'
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    try { localStorage.setItem('lp_theme', theme); } catch (_) {}
+  }
+
+  function setMonet(name) {
+    rootEl.setAttribute('data-monet', name);
+    monetDots.forEach(d => d.classList.toggle('active', d.dataset.monet === name));
+    try { localStorage.setItem('lp_monet', name); } catch (_) {}
+  }
+
+  try {
+    const savedTheme = localStorage.getItem('lp_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
+    const savedMonet = localStorage.getItem('lp_monet');
+    if (savedMonet) setMonet(savedMonet);
+  } catch (_) {}
+
+  themeBtn.addEventListener('click', () => {
+    setTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  monetDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      setMonet(dot.dataset.monet);
+      showToast('已切换莫奈主题色：' + dot.title.split(' ')[0]);
+    });
+  });
+
+  /* ==================== 4. Render 24 Chapters + TOC + Coverage ==================== */
+  const tocList = document.getElementById('tocList');
+  const chaptersList = document.getElementById('chaptersList');
+  const emptyState = document.getElementById('emptyState');
+  const matchStat = document.getElementById('matchStat');
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  const catChips = document.querySelectorAll('#catChips .chip');
+
+  let activeCat = 'all';
+  let activeQuery = '';
+
+  function buildChapters() {
+    let tocHtml = '';
+    let lastCat = '';
+    let cardsHtml = '';
+
+    CHAPTERS.forEach(ch => {
+      if (ch.cat !== lastCat) {
+        lastCat = ch.cat;
+        tocHtml += `<div class="toc-group-lbl" data-toc-group="${ch.cat}">${CAT_LABELS[ch.cat]}</div>`;
+      }
+      tocHtml += `
+        <a href="#ch-${ch.no}" class="toc-item" data-toc-id="${ch.no}" data-toc-cat="${ch.cat}">
+          <span class="toc-num">${ch.no}</span>
+          <span>${ch.title.replace(/（.*?）/g, '')}</span>
+          <span class="toc-dot ${ch.img ? 'has-img' : 'no-img'}" title="${ch.img ? '含预览图' : '待补实机截图'}"></span>
+        </a>`;
+
+      const statusText = ch.status === 'real'
+        ? '实测输出预览'
+        : ch.status === 'partial'
+          ? '含样本/资产（待补界面图）'
+          : '待补实机截图';
+      const statusCls = ch.status === 'real' ? 'real' : 'missing';
+
+      let mediaHtml = '';
+      if (ch.video) {
+        const extras = (ch.extra || []).map(ex =>
+          `<button class="extra-btn" data-lb="${ex.src}" data-cap="${ex.cap}">${ex.label}</button>`
+        ).join('');
+        mediaHtml = `
+          <div class="ch-media-col">
+            <div class="ch-video-box">
+              <video controls muted loop playsinline preload="metadata" poster="${ch.poster || ''}">
+                <source src="${ch.video}" type="video/mp4" />
+              </video>
+            </div>
+            <div class="ch-cap">${ch.cap}</div>
+            ${extras ? `<div class="extra-shots">${extras}</div>` : ''}
+          </div>`;
+      } else if (ch.img) {
+        const extras = (ch.extra || []).map(ex =>
+          `<button class="extra-btn" data-lb="${ex.src}" data-cap="${ex.cap}">${ex.label}</button>`
+        ).join('');
+        mediaHtml = `
+          <div class="ch-media-col">
+            <div class="ch-media ${ch.contain ? 'contain-bg' : ''}" data-lb="${ch.img}" data-cap="第 ${ch.no} 章 · ${ch.cap}">
+              <img src="${ch.img}" alt="${ch.title}" loading="lazy" />
+              <span class="zoom-hint">点击放大</span>
+            </div>
+            <div class="ch-cap">${ch.cap}</div>
+            ${extras ? `<div class="extra-shots">${extras}</div>` : ''}
+          </div>`;
+      } else {
+        mediaHtml = `
+          <div class="ch-media-col">
+            <div class="ch-placeholder">
+              <div class="ph-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+              <div class="ph-title">${ch.placeholderTitle}</div>
+              <div class="ph-sub">${ch.placeholderSub}</div>
+              <div class="ph-code">${ch.code[0]}</div>
+            </div>
+          </div>`;
+      }
+
+      const pointsHtml = ch.points.map(p => `<li>${p}</li>`).join('');
+      const codesHtml = ch.code.map(c => `<span class="code-tag">${c}</span>`).join('');
+
+      cardsHtml += `
+        <article class="ch-card" id="ch-${ch.no}" data-ch-no="${ch.no}" data-cat="${ch.cat}">
+          <div class="ch-body">
+            <div class="ch-meta-row">
+              <span class="ch-num">第 ${ch.no} 章</span>
+              <span class="ch-cat">${CAT_LABELS[ch.cat]}</span>
+              <span class="ch-status ${statusCls}">${statusText}</span>
+            </div>
+            <h3>${ch.title}</h3>
+            <p class="ch-summary">${ch.summary}</p>
+            <ul class="ch-points">${pointsHtml}</ul>
+            <div class="ch-subbox">
+              <div><strong>使用场景：</strong>${ch.scene}</div>
+              <div class="code-tags">${codesHtml}</div>
+            </div>
+          </div>
+          ${mediaHtml}
+        </article>`;
+    });
+
+    tocList.innerHTML = tocHtml;
+    chaptersList.innerHTML = cardsHtml;
+  }
+
+  function applyChapterFilters() {
+    const q = activeQuery.trim().toLowerCase();
+    let count = 0;
+    const visibleCats = new Set();
+
+    CHAPTERS.forEach(ch => {
+      const card = document.getElementById('ch-' + ch.no);
+      const toc = document.querySelector(`.toc-item[data-toc-id="${ch.no}"]`);
+      const catOk = activeCat === 'all' || ch.cat === activeCat;
+      const haystack = (ch.no + ' ' + ch.title + ' ' + ch.summary + ' ' + ch.points.join(' ') + ' ' + ch.scene + ' ' + ch.code.join(' ')).toLowerCase();
+      const qOk = !q || haystack.includes(q);
+      const show = catOk && qOk;
+      if (card) {
+        const wasHidden = card.style.display === 'none';
+        card.style.display = show ? '' : 'none';
+        if (show && (wasHidden || q.length > 0 || activeCat !== 'all')) {
+          card.classList.remove('filter-enter');
+          void card.offsetWidth;
+          card.classList.add('filter-enter');
+        }
+      }
+      if (toc) toc.style.display = show ? '' : 'none';
+      if (show) { count++; visibleCats.add(ch.cat); }
+    });
+
+    document.querySelectorAll('[data-toc-group]').forEach(g => {
+      g.style.display = visibleCats.has(g.dataset.tocGroup) ? '' : 'none';
+    });
+
+    matchStat.textContent = `显示 ${count} / ${CHAPTERS.length} 章`;
+    emptyState.classList.toggle('show', count === 0);
+    searchClear.classList.toggle('show', q.length > 0);
+  }
+
+  catChips.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catChips.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      applyChapterFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    activeQuery = searchInput.value;
+    applyChapterFilters();
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    activeQuery = '';
+    applyChapterFilters();
+    searchInput.focus();
+  });
+  document.getElementById('btnResetFilters').addEventListener('click', () => {
+    activeCat = 'all';
+    activeQuery = '';
+    searchInput.value = '';
+    catChips.forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+    applyChapterFilters();
+  });
+
+  // Collapsible TOC sidebar
+  const chaptersLayout = document.getElementById('chaptersLayout');
+  const btnToggleToc = document.getElementById('btnToggleToc');
+  btnToggleToc.addEventListener('click', () => {
+    const collapsed = chaptersLayout.classList.toggle('sidebar-collapsed');
+    btnToggleToc.textContent = collapsed ? '展开目录' : '折叠目录';
+  });
+
+  /* ==================== 5. Render Coverage Summary ==================== */
+  function buildCoverage() {
+    const realCh = CHAPTERS.filter(c => c.status === 'real');
+    const partialCh = CHAPTERS.filter(c => c.status === 'partial');
+    const missCh = CHAPTERS.filter(c => c.status === 'missing');
+    const grid = document.getElementById('coverageGrid');
+    grid.innerHTML = `
+      <div class="cov-card">
+        <h3><span style="color:var(--tertiary)">●</span> 已挂载本地真实输出/样本图的章节（${realCh.length + partialCh.length} 章）</h3>
+        <p>共 ${realCh.length} 章配齐实测效果/对比图，另有 ${partialCh.length} 章附带真实品牌图标、测试样本或 Alpha 蒙版（已在对应卡片内注明）。</p>
+        <div class="cov-list">
+          ${[...realCh, ...partialCh].map(c => `<span class="cov-tag ok">${c.no} ${c.title.split('（')[0]}</span>`).join('')}
+        </div>
+      </div>
+      <div class="cov-card">
+        <h3><span style="color:var(--warn)">●</span> 附样本/图标（可选补拍专项界面图）（${missCh.length + partialCh.length} 章）</h3>
+        <p>${missCh.length === 0 ? '全部 7 个此前缺图章节已补齐高清 Windows Qt 实机截图；仅以下 3 章以品牌图标、原图样本或 Alpha 蒙版呈现。' : '以下章节暂缺实机界面截图，已保留干净占位提示。'}</p>
+        <div class="cov-list">
+          ${[...missCh, ...partialCh].map(c => `<span class="cov-tag ${c.status === 'missing' ? 'miss' : 'ok'}">${c.no} ${c.title.split('（')[0]}</span>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  /* ==================== 6. Render 36 Tools Matrix ==================== */
+  const t36Grid = document.getElementById('t36Grid');
+  const t36Chips = document.querySelectorAll('[data-tcat]');
+  const t36Search = document.getElementById('t36Search');
+  let activeTcat = 'ALL';
+
+  const TOOL_TO_CHAPTER = {
+    MASK: '08', TUNE_IMAGE: '06', DETAILS: '11', DEHAZE: '11', TONAL_CONTRAST: '06',
+    CURVES: '09', WHITE_BALANCE: '10', COLOR_MIXER: '10', COLOR_GRADE: '09',
+    LENS_BLUR: '11', VIGNETTE: '06', SELECTIVE: '08', BRUSH: '08', HEALING: '16',
+    PORTRAIT: '06', CROP: '06', PERSPECTIVE: '11', EXPAND: '06', DENOISE: '11',
+    HEAD_POSE: '06', GRAINY_FILM: '06', BLOOM: '06', HALATION: '06',
+    CHROMATIC_ABERRATION: '11', MOTION_BLUR: '11', GLAMOUR_GLOW: '06', VINTAGE: '06',
+    BLACK_AND_WHITE: '06', HDR_SCAPE: '06', DOUBLE_EXPOSURE: '06', FRAMES: '12',
+    TEXT: '12', RETROLUX: '06', DRAMA: '06', NOIR: '06', GRUNGE: '06',
+  };
+  const t36Detail = document.getElementById('t36Detail');
+  const t36DetTitle = document.getElementById('t36DetTitle');
+  const t36DetBadge = document.getElementById('t36DetBadge');
+  const t36DetId = document.getElementById('t36DetId');
+  const t36DetParams = document.getElementById('t36DetParams');
+  const t36DetJump = document.getElementById('t36DetJump');
+  let selectedToolId = null;
+
+  function renderTools36() {
+    const q = t36Search.value.trim().toLowerCase();
+    const list = TOOLS_36.filter(t => {
+      const catOk = activeTcat === 'ALL' || t[2] === activeTcat;
+      const hay = (t[0] + ' ' + t[1] + ' ' + t[5]).toLowerCase();
+      return catOk && (!q || hay.includes(q));
+    });
+    const catName = { REFINE: '优化', FIX: '修正', STYLE: '样式' };
+    t36Grid.innerHTML = list.map(t => `
+      <div class="t36-card ${selectedToolId === t[0] ? 'selected' : ''}" data-tid="${t[0]}" title="点击查看参数与跳转关联章节">
+        ${t[4] ? '<span class="t36-new">新</span>' : ''}
+        <div class="t36-top">
+          <div class="t36-glyph">${t[3]}</div>
+          <div>
+            <div class="t36-name">${t[1]}</div>
+            <div class="t36-id">${catName[t[2]]} · ${t[0]}</div>
+          </div>
+        </div>
+        <div class="t36-params">${t[5]}</div>
+      </div>`).join('');
+  }
+
+  t36Grid.addEventListener('click', e => {
+    const card = e.target.closest('.t36-card[data-tid]');
+    if (!card) return;
+    const tid = card.dataset.tid;
+    const t = TOOLS_36.find(x => x[0] === tid);
+    if (!t) return;
+    selectedToolId = tid;
+    const catName = { REFINE: '优化 REFINE', FIX: '修正 FIX', STYLE: '样式 STYLE' };
+    const chNo = TOOL_TO_CHAPTER[tid] || '06';
+    t36DetTitle.textContent = `${t[3]} ${t[1]}`;
+    t36DetBadge.textContent = catName[t[2]] + (t[4] ? ' · 新' : '');
+    t36DetId.textContent = t[0];
+    t36DetParams.textContent = '核心参数：' + t[5];
+    t36DetJump.href = `#ch-${chNo}`;
+    t36DetJump.textContent = `跳转第 ${chNo} 章`;
+    t36Detail.classList.add('open');
+    renderTools36();
+  });
+  document.getElementById('t36DetClose').addEventListener('click', () => {
+    selectedToolId = null;
+    t36Detail.classList.remove('open');
+    renderTools36();
+  });
+
+  t36Chips.forEach(c => {
+    c.addEventListener('click', () => {
+      t36Chips.forEach(b => b.classList.remove('active'));
+      c.classList.add('active');
+      activeTcat = c.dataset.tcat;
+      renderTools36();
+    });
+  });
+  t36Search.addEventListener('input', renderTools36);
+
+  /* ==================== 7. Lightbox (click any [data-lb], arrow keys, Esc) ==================== */
+  const lbOverlay = document.getElementById('lightboxOverlay');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  let lbItems = [];
+  let lbIndex = 0;
+
+  function collectLightboxItems() {
+    const seen = new Set();
+    const list = [];
+    document.querySelectorAll('[data-lb]').forEach(el => {
+      const src = el.getAttribute('data-lb');
+      const cap = el.getAttribute('data-cap') || '';
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        list.push({ src, cap });
+      }
+    });
+    return list;
+  }
+
+  function openLightbox(src, cap) {
+    lbItems = collectLightboxItems();
+    const idx = lbItems.findIndex(i => i.src === src);
+    lbIndex = idx >= 0 ? idx : 0;
+    lbImg.src = src;
+    lbImg.alt = cap;
+    lbCap.textContent = cap || src;
+    lbOverlay.classList.add('open');
+  }
+
+  function stepLightbox(delta) {
+    if (!lbItems.length) return;
+    lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+    const item = lbItems[lbIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.cap;
+    lbCap.textContent = item.cap;
+  }
+
+  document.addEventListener('click', e => {
+    const target = e.target.closest('[data-lb]');
+    if (target) {
+      e.preventDefault();
+      openLightbox(target.getAttribute('data-lb'), target.getAttribute('data-cap') || '');
+      return;
+    }
+    const dlTrigger = e.target.closest('[data-open-dl]');
+    if (dlTrigger) {
+      e.preventDefault();
+      dlOverlay.classList.add('open');
+      return;
+    }
+    const copyTrigger = e.target.closest('[data-copy]');
+    if (copyTrigger) {
+      const text = copyTrigger.getAttribute('data-copy');
+      const msg = copyTrigger.getAttribute('data-msg') || '已复制到剪贴板';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+  });
+
+  function fallbackCopy(text, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(msg); } catch (_) { showToast('请手动复制：' + text); }
+    document.body.removeChild(ta);
+  }
+
+  lbClose.addEventListener('click', () => lbOverlay.classList.remove('open'));
+  lbPrev.addEventListener('click', () => stepLightbox(-1));
+  lbNext.addEventListener('click', () => stepLightbox(1));
+  lbOverlay.addEventListener('click', e => { if (e.target === lbOverlay) lbOverlay.classList.remove('open'); });
+
+  /* ==================== 8. Download Modal ==================== */
+  const dlOverlay = document.getElementById('dlOverlay');
+  document.getElementById('dlClose').addEventListener('click', () => dlOverlay.classList.remove('open'));
+  dlOverlay.addEventListener('click', e => { if (e.target === dlOverlay) dlOverlay.classList.remove('open'); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      lbOverlay.classList.remove('open');
+      dlOverlay.classList.remove('open');
+    } else if (lbOverlay.classList.contains('open')) {
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    }
+  });
+
+  /* ==================== 9. Toast, Scroll Progress, Back-to-Top, TOC Spy ==================== */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  const scrollProgress = document.getElementById('scrollProgress');
+  const btnTop = document.getElementById('btnTop');
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollProgress.style.width = Math.min(100, (sy / max) * 100) + '%';
+    btnTop.classList.toggle('show', sy > 480);
+  }, { passive: true });
+  btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ==================== 10. Scroll-Driven Device Reveal & Android Showcase ==================== */
+  const ANDROID_PAGES = [
+    {
+      key: 'gallery',
+      label: '影像',
+      title: '影像 · 时间线分组与角标筛选',
+      desc: '按日期（昨天 / 星期六 / 星期五）智能分组时间线，集成搜索、头像入口与多维角标筛选芯片，右下角直观标注金色 LIVE 实况徽章。',
+      port: 'assets/android/android_port_gallery.jpg',
+      land: 'assets/android/android_land_gallery.jpg',
+      stats: ['收藏 135', '视频 155', '实况照片 198', 'RAW/DNG 393', '截图 136'],
+      feats: [
+        { t: '多维角标筛选芯片', d: '顶部横向滑动切换合集、收藏、视频、实况照片、RAW/DNG 与截图。' },
+        { t: '时间线分组与检索', d: '自动按拍摄日聚合条目并计数，搭配右上角快速搜索与菜单入口。' },
+        { t: '横屏 NavigationRail 自适应', d: '横屏展开态自动将底部胶囊栏切换至左侧固定导航轨，释放横向三列大图空间。' },
+      ],
+    },
+    {
+      key: 'collections',
+      label: '合集',
+      title: '合集 · OPPO/系统收藏实时同步与 42 个目录',
+      desc: '集中呈现个人收藏、云相册同步、6 大媒体分类及本地全部 42 个图片与视频相册文件夹。',
+      port: 'assets/android/android_port_collections.jpg',
+      land: 'assets/android/android_land_collections.jpg',
+      stats: ['个人收藏 136', '同步关联 129', '相机 2432 项', '文件夹 42 个'],
+      feats: [
+        { t: 'OPPO / 系统收藏实时同步', d: '顶部一键触发「同步 OPPO 收藏」与「同步 Google 相册」，状态实时回显。' },
+        { t: '6 大媒体分类合集', d: '快捷直达收藏、视频、实况照片、RAW/DNG、截图与相机原片目录。' },
+        { t: '全部文件夹统一管理', d: '完整索引本地 42 个图片与视频文件夹，方便按目录批量筛选素材。' },
+      ],
+    },
+    {
+      key: 'workshop',
+      label: '创作工坊',
+      title: '创作工坊 · 65:24 反转快门轮播与 7 大实验室玩法',
+      desc: '顶部采用等高圆角手风琴宽度形变轮播，右上角保留「扫码修图」入口，下方正式挂载 7 大纯本地离线实验室模块。',
+      port: 'assets/android/android_port_workshop.jpg',
+      land: 'assets/android/android_land_workshop.jpg',
+      stats: ['65:24 反转快门', '手风琴轮播 1/4', '扫码修图', '7 大实验室玩法'],
+      feats: [
+        { t: '65:24 宽幅电影胶片反转快门', d: '镂空宽幅取景框 + 机械快门声效与负片显影，支持导出 MP4 / GIF / Live 图。' },
+        { t: '实验室 7 大新玩法', d: 'Live 图全链路工坊、虚拟胶卷盒·印相表、足迹照片墙·看板、拍同款·配方扫码卡等已正式接入。' },
+        { t: '横屏双栏宽幅卡片', d: '横屏下轮播视窗进一步拉伸，左侧操作按钮与右侧收起卡片一览无余。' },
+      ],
+    },
+    {
+      key: 'profile',
+      label: '我的',
+      title: '我的 · 个人资料、本地统计与 Google Drive 去重',
+      desc: '保留莫奈粉视觉基调与 v1.0.9.8.8 版本徽章，提供头像/昵称编辑、本地照片统计、抖音号一键复制与 Drive SHA-256 自动去重同步。',
+      port: 'assets/android/android_port_profile.jpg',
+      land: 'assets/android/android_land_profile.jpg',
+      stats: ['3218 张本地照片', '42 个相册目录', 'v1.0.9.8.8', 'SHA-256 去重'],
+      feats: [
+        { t: '头像 / 昵称可编辑', d: '彩虹光环头像配相机角标，点击头像或昵称「Lucky」即可本地修改。' },
+        { t: '开发者抖音号一键复制', d: '内置 21872047700 与 79275445823 两组账号卡片，点击即复制到剪贴板。' },
+        { t: 'Google 网盘同步 (Google One / Drive)', d: '通过 drive.file 授权执行 SHA-256 自动去重同步，兼顾隐私与跨端备份。' },
+      ],
+    },
+  ];
+
+  const androidStage = document.getElementById('androidStage');
+  const deviceFrame = document.getElementById('deviceFrame');
+  const deviceImg = document.getElementById('deviceImg');
+  const androidOrientBadge = document.getElementById('androidOrientBadge');
+  const androidTitle = document.getElementById('androidTitle');
+  const androidDesc = document.getElementById('androidDesc');
+  const androidStats = document.getElementById('androidStats');
+  const androidFeats = document.getElementById('androidFeats');
+  const revealPctEl = document.getElementById('revealPct');
+  const btnOrientPort = document.getElementById('btnOrientPort');
+  const btnOrientLand = document.getElementById('btnOrientLand');
+  const tabBtns = document.querySelectorAll('#androidTabBtns .chip');
+
+  let curAtabIdx = 0;
+  let curOrient = 'port';
+  let replayLock = false;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderAndroidShotGrids() {
+    const portGrid = document.getElementById('androidPortGrid');
+    const landGrid = document.getElementById('androidLandGrid');
+    portGrid.innerHTML = ANDROID_PAGES.map(p => `
+      <div class="ashot-card" data-lb="${p.port}" data-cap="Android 竖屏实机 · ${p.title}（1440×3168）">
+        <div class="ashot-img-wrap port"><img src="${p.port}" alt="Android 竖屏 ${p.label}" loading="lazy" /></div>
+        <div class="ashot-cap"><strong>竖屏 · ${p.label}</strong><span>1440×3168</span></div>
+      </div>`).join('');
+    landGrid.innerHTML = ANDROID_PAGES.map(p => `
+      <div class="ashot-card" data-lb="${p.land}" data-cap="Android 横屏平板实机 · ${p.title}（3168×1440）">
+        <div class="ashot-img-wrap land"><img src="${p.land}" alt="Android 横屏 ${p.label}" loading="lazy" /></div>
+        <div class="ashot-cap"><strong>横屏 · ${p.label}</strong><span>3168×1440</span></div>
+      </div>`).join('');
+  }
+
+  function setRevealProgress(p) {
+    const clamped = Math.max(0, Math.min(1, p));
+    androidStage.style.setProperty('--rp', clamped.toFixed(4));
+    revealPctEl.textContent = Math.round(clamped * 100) + '%';
+  }
+
+  function playRevealSweep(durationMs = 820) {
+    if (reducedMotion) { setRevealProgress(1); return; }
+    replayLock = true;
+    const t0 = performance.now();
+    function tick(now) {
+      const u = Math.min(1, (now - t0) / durationMs);
+      const eased = 1 - Math.pow(1 - u, 3);
+      setRevealProgress(eased);
+      if (u < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        replayLock = false;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const androidTabPill = document.getElementById('androidTabPill');
+  function syncAndroidTabPill() {
+    const activeBtn = tabBtns[curAtabIdx];
+    if (!activeBtn || !androidTabPill) return;
+    androidTabPill.style.width = activeBtn.offsetWidth + 'px';
+    androidTabPill.style.transform = `translate3d(${activeBtn.offsetLeft - 4}px, 0, 0)`;
+  }
+
+  function updateAndroidView(withSweep = true) {
+    const page = ANDROID_PAGES[curAtabIdx];
+    const src = curOrient === 'land' ? page.land : page.port;
+    tabBtns.forEach((b, i) => b.classList.toggle('active', i === curAtabIdx));
+    syncAndroidTabPill();
+    androidStage.classList.toggle('landscape-mode', curOrient === 'land');
+    deviceFrame.classList.toggle('is-landscape', curOrient === 'land');
+    btnOrientPort.classList.toggle('tonal', curOrient === 'port');
+    btnOrientLand.classList.toggle('tonal', curOrient === 'land');
+    androidOrientBadge.textContent = curOrient === 'land' ? '横屏平板 3168×1440' : '竖屏手机 1440×3168';
+    androidInfo.classList.add('is-switching');
+    setTimeout(() => {
+      androidTitle.textContent = page.title;
+      androidDesc.textContent = page.desc;
+      androidStats.innerHTML = page.stats.map(s => `<span class="a-stat-pill">${s}</span>`).join('');
+      androidFeats.innerHTML = page.feats.map(f => `
+        <div class="a-feat-card"><strong>${f.t}</strong><span>${f.d}</span></div>`).join('');
+      androidInfo.classList.remove('is-switching');
+    }, 90);
+
+    deviceFrame.classList.add('is-swiping');
+    deviceImg.src = src;
+    deviceImg.alt = `Android ${curOrient === 'land' ? '横屏' : '竖屏'} ${page.label} 实机截图`;
+    setTimeout(() => deviceFrame.classList.remove('is-swiping'), 140);
+    if (withSweep) playRevealSweep(680);
+  }
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      curAtabIdx = idx;
+      updateAndroidView(true);
+    });
+  });
+  btnOrientPort.addEventListener('click', () => { curOrient = 'port'; updateAndroidView(true); });
+  btnOrientLand.addEventListener('click', () => { curOrient = 'land'; updateAndroidView(true); });
+  document.getElementById('btnPrevAtab').addEventListener('click', () => {
+    curAtabIdx = (curAtabIdx - 1 + ANDROID_PAGES.length) % ANDROID_PAGES.length;
+    updateAndroidView(true);
+  });
+  document.getElementById('btnNextAtab').addEventListener('click', () => {
+    curAtabIdx = (curAtabIdx + 1) % ANDROID_PAGES.length;
+    updateAndroidView(true);
+  });
+  document.getElementById('btnReplayReveal').addEventListener('click', () => playRevealSweep(950));
+  document.getElementById('btnZoomDevice').addEventListener('click', () => {
+    const p = ANDROID_PAGES[curAtabIdx];
+    openLightbox(curOrient === 'land' ? p.land : p.port, `Android ${curOrient === 'land' ? '横屏平板' : '竖屏手机'} · ${p.title}`);
+  });
+  document.getElementById('btnApplyMonetPink').addEventListener('click', () => {
+    setMonet('rose');
+    showToast('已切换至莫奈粉主题（暮霞粉 #E2839E）');
+  });
+
+  // Pointer drag / touch swipe on device mockup
+  let dragStartX = null;
+  deviceFrame.addEventListener('pointerdown', e => { dragStartX = e.clientX; });
+  deviceFrame.addEventListener('pointerup', e => {
+    if (dragStartX === null) return;
+    const dx = e.clientX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(dx) > 42) {
+      curAtabIdx = (curAtabIdx + (dx < 0 ? 1 : -1) + ANDROID_PAGES.length) % ANDROID_PAGES.length;
+      updateAndroidView(true);
+    }
+  });
+  deviceFrame.addEventListener('pointercancel', () => { dragStartX = null; });
+
+  /* ==================== 11. Global Pixel Scroll-Linked Motion Engine ==================== */
+  const DEMO_STAGE_META = [
+    { counter: '01 / 04', title: '反转快门（65:24 / 超宽幅 / 全画幅）', href: '#ch-15', meta: '1280×720 · 24fps · 7.83s · H.264' },
+    { counter: '02 / 04', title: '图片破框（主体破框 v2）', href: '#ch-13', meta: '1280×720 · 24fps · 6.50s · H.264' },
+    { counter: '03 / 04', title: '图片快闪（多图转场合成）', href: '#ch-17', meta: '1280×720 · 24fps · 6.00s · H.264' },
+    { counter: '04 / 04', title: '3D 树（LPR2 立体树融合二维码）', href: '#ch-20', meta: '1280×720 · 24fps · 5.58s · H.264' },
+  ];
+  const demoPanels = Array.from(document.querySelectorAll('.demo-step-panel'));
+  const stickySlides = Array.from(document.querySelectorAll('.sticky-vid-slide'));
+  const stickyCounter = document.getElementById('stickyCounter');
+  const stickyTitle = document.getElementById('stickyTitle');
+  const stickyJump = document.getElementById('stickyJump');
+  const stickyMeta = document.getElementById('stickyMeta');
+  const stickyProgressFill = document.getElementById('stickyProgressFill');
+  let activeDemoIdx = 0;
+
+  function setActiveDemo(idx) {
+    if (idx === activeDemoIdx || idx < 0 || idx >= DEMO_STAGE_META.length) return;
+    activeDemoIdx = idx;
+    const m = DEMO_STAGE_META[idx];
+    demoPanels.forEach((p, i) => p.classList.toggle('is-current', i === idx));
+    stickySlides.forEach((s, i) => s.classList.toggle('is-current', i === idx));
+    if (stickyCounter) stickyCounter.textContent = m.counter;
+    if (stickyTitle) stickyTitle.textContent = m.title;
+    if (stickyJump) stickyJump.href = m.href;
+    if (stickyMeta) stickyMeta.textContent = m.meta;
+    if (stickyProgressFill) stickyProgressFill.style.width = ((idx + 1) / DEMO_STAGE_META.length * 100) + '%';
+  }
+  demoPanels.forEach((panel, i) => {
+    panel.addEventListener('click', () => setActiveDemo(i));
+  });
+
+  function smooth01(v) {
+    const c = Math.max(0, Math.min(1, v));
+    return c * c * (3 - 2 * c);
+  }
+
+  let revealNodes = [];
+  function collectRevealNodes() {
+    revealNodes = [
+      ...document.querySelectorAll('.kpi-strip .kpi'),
+      ...document.querySelectorAll('.hl-card'),
+      ...document.querySelectorAll('.ch-card'),
+      ...document.querySelectorAll('.timeline-hero-card'),
+      ...document.querySelectorAll('.t36-card'),
+      ...document.querySelectorAll('.table-card'),
+      ...document.querySelectorAll('.coverage-grid'),
+      ...document.querySelectorAll('.footer-reveal'),
+    ];
+  }
+
+  let motionRafPending = false;
+  function runPixelMotionFrame() {
+    motionRafPending = false;
+    const vh = window.innerHeight || 800;
+    const sy = window.scrollY || 0;
+
+    if (reducedMotion) {
+      document.documentElement.style.setProperty('--hero-exit', '0');
+      document.documentElement.style.setProperty('--aura-shift', '0px');
+      setRevealProgress(1);
+      revealNodes.forEach(el => { el.style.setProperty('--cp', '1'); el.setAttribute('data-active', '0'); });
+      return;
+    }
+
+    // 1. Hero parallax & card rounding convergence (fully reversible)
+    const heroExit = smooth01(sy / Math.max(380, vh * 0.85));
+    document.documentElement.style.setProperty('--hero-exit', heroExit.toFixed(4));
+    document.documentElement.style.setProperty('--aura-shift', `${(sy * 0.14).toFixed(1)}px`);
+
+    // 2. Sticky 4-demo active step synced with viewport centerline (reversible!)
+    if (demoPanels.length) {
+      const targetY = vh * 0.44;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      demoPanels.forEach((p, i) => {
+        const r = p.getBoundingClientRect();
+        const center = r.top + r.height * 0.5;
+        const d = Math.abs(center - targetY);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      });
+      setActiveDemo(bestIdx);
+    }
+
+    // 3. Android device reveal (uses existing reversible sweep, skipped during manual replay)
+    if (!replayLock) {
+      const rect = androidStage.getBoundingClientRect();
+      const start = vh * 0.96;
+      const end = vh * 0.24;
+      setRevealProgress(smooth01((start - rect.top) / Math.max(1, start - end)));
+      androidStage.setAttribute('data-active', (rect.bottom > -80 && rect.top < vh + 80) ? '1' : '0');
+    }
+
+    // 4. All cards, chapters, tools, tables & footer continuous reversible progress
+    for (let i = 0; i < revealNodes.length; i++) {
+      const el = revealNodes[i];
+      if (el.style.display === 'none') continue;
+      const r = el.getBoundingClientRect();
+      const inView = r.bottom > -120 && r.top < vh + 120;
+      el.setAttribute('data-active', inView ? '1' : '0');
+      if (!inView && r.top >= vh + 120) {
+        el.style.setProperty('--cp', '0');
+      } else if (!inView && r.bottom <= -120) {
+        el.style.setProperty('--cp', '1');
+      } else {
+        // Stagger softly by column position within viewport
+        const staggerOffset = Math.min(0.18, ((i % 4) * 0.045));
+        const raw = (vh * 0.98 - r.top) / (vh * 0.42);
+        const cp = smooth01((raw - staggerOffset) / (1 - staggerOffset));
+        el.style.setProperty('--cp', cp.toFixed(4));
+      }
+    }
+  }
+
+  function schedulePixelMotion() {
+    if (!motionRafPending) {
+      motionRafPending = true;
+      requestAnimationFrame(runPixelMotionFrame);
+    }
+  }
+
+  window.addEventListener('scroll', schedulePixelMotion, { passive: true });
+  window.addEventListener('resize', () => { syncAndroidTabPill(); schedulePixelMotion(); }, { passive: true });
+
+  renderAndroidShotGrids();
+  updateAndroidView(false);
+  buildChapters();
+  buildCoverage();
+  renderTools36();
+  collectRevealNodes();
+  // Re-collect t36 cards after filter/search renders
+  t36Chips.forEach(c => c.addEventListener('click', () => setTimeout(() => { collectRevealNodes(); schedulePixelMotion(); }, 0)));
+  t36Search.addEventListener('input', () => setTimeout(() => { collectRevealNodes(); schedulePixelMotion(); }, 0));
+  catChips.forEach(b => b.addEventListener('click', () => setTimeout(schedulePixelMotion, 30)));
+  searchInput.addEventListener('input', () => setTimeout(schedulePixelMotion, 30));
+  searchClear.addEventListener('click', () => setTimeout(schedulePixelMotion, 30));
+  document.getElementById('btnResetFilters').addEventListener('click', () => setTimeout(schedulePixelMotion, 30));
+
+  requestAnimationFrame(() => {
+    syncAndroidTabPill();
+    runPixelMotionFrame();
+  });
+
+  // Active TOC highlight on scroll
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('data-ch-no');
+          document.querySelectorAll('.toc-item').forEach(a => {
+            a.classList.toggle('active', a.getAttribute('data-toc-id') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0.01 });
+    document.querySelectorAll('.ch-card').forEach(c => observer.observe(c));
+  }
+})();
+</script>
+</body>
+</html>
